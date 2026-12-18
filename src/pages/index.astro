@@ -1,16 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
 import RouteMap from '../components/RouteMap.astro';
+import logo from '../assets/logo.png';
 import { trips } from '../data/trips';
 
 const names = (route: { name: string }[]) => route.map((p) => p.name).filter((n, i, a) => a.indexOf(n) === i).join(' – ');
 ---
 
-<Base title="Itinerary" description="旅のしおりの一覧" bodyClass="home">
+<Base title="Itinerary" description="旅のしおり" themeColor="#193042" bodyClass="home">
   <main class="wrap">
     <header class="home-head">
-      <h1>Itinerary</h1>
-      <p>旅のしおり</p>
+      <Image class="home-logo" src={logo} alt="" width={144} height={144} loading="eager" />
+      <div>
+        <h1>Itinerary</h1>
+        <p>旅のしおり</p>
+      </div>
     </header>
     <ul class="cards">
       {

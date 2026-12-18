@@ -5,7 +5,7 @@
 import sharp from 'sharp';
 import { copyFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 
-const BG = process.env.ICON_BG ?? '#11302A'; // 余白・マスカブル用の背景色
+const BG = process.env.ICON_BG ?? '#193042'; // 余白・マスカブル用の背景色
 const usePng = existsSync('assets/icon.png');
 const src = usePng ? 'assets/icon.png' : 'assets/icon.svg';
 mkdirSync('public', { recursive: true });
