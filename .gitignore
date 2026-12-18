@@ -11,3 +11,8 @@ Thumbs.db
 # Temp / archive files
 *.zip
 *.tmp
+
+# Node / Cloudflare
+node_modules/
+.wrangler/
+.dev.vars

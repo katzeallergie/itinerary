@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "itinerary",
+  "routes": [{ "pattern": "itinerary.kotcore.dev", "custom_domain": true }],
+  "compatibility_date": "2025-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true }
+}
