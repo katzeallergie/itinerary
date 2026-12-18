@@ -1,0 +1,151 @@
+---
+// 訪問地の緯度経度から描く、タイルを使わない抽象的なルート図。オフラインでも表示できる。
+import type { RoutePoint } from '../lib/trip';
+
+interface Props {
+  route: RoutePoint[];
+  /** 一覧カード用の小さい版（番号なし・リンクなし） */
+  mini?: boolean;
+}
+const { route, mini = false } = Astro.props;
+
+const H = mini ? 150 : 300;
+const pad = mini ? 14 : 24;
+const lat0 = route.reduce((s, p) => s + p.lat, 0) / route.length;
+const k = Math.cos((lat0 * Math.PI) / 180);
+const raw = route.map((p) => ({ x: p.lon * k, y: -p.lat }));
+const minX = Math.min(...raw.map((p) => p.x));
+const maxX = Math.max(...raw.map((p) => p.x));
+const minY = Math.min(...raw.map((p) => p.y));
+const maxY = Math.max(...raw.map((p) => p.y));
+const bw = maxX - minX || 1;
+const bh = maxY - minY || 1;
+const s = (H - 2 * pad) / bh;
+const W = Math.max(Math.round(bw * s + 2 * pad), mini ? 100 : 170);
+const ox = (W - bw * s) / 2;
+const pts = raw.map((p) => ({ x: ox + (p.x - minX) * s, y: pad + (p.y - minY) * s }));
+
+const f = (n: number) => n.toFixed(1);
+// Catmull-Rom を3次ベジェに直し、なめらかな1本の線にする
+const d = pts
+  .map((p, i) => {
+    if (i === 0) return `M${f(p.x)} ${f(p.y)}`;
+    const p0 = pts[Math.max(i - 2, 0)];
+    const p1 = pts[i - 1];
+    const p3 = pts[Math.min(i + 1, pts.length - 1)];
+    const c1 = { x: p1.x + (p.x - p0.x) / 6, y: p1.y + (p.y - p0.y) / 6 };
+    const c2 = { x: p.x - (p3.x - p1.x) / 6, y: p.y - (p3.y - p1.y) / 6 };
+    return `C${f(c1.x)} ${f(c1.y)} ${f(c2.x)} ${f(c2.y)} ${f(p.x)} ${f(p.y)}`;
+  })
+  .join('');
+
+const markers = pts.map((p, i) => {
+  // 同じ場所に戻ってくる旅程は、2回目の印を少しずらして重ならないようにする
+  const again = pts.slice(0, i).some((q) => Math.hypot(q.x - p.x, q.y - p.y) < 2);
+  return { x: p.x + (again ? 16 : 0), y: p.y + (again ? -13 : 0), px: p.x, py: p.y, again, n: i + 1 };
+});
+---
+
+<svg
+  class:list={['rmap', { mini }]}
+  viewBox={`0 0 ${W} ${H}`}
+  role="img"
+  aria-label={`ルート: ${route.map((p) => p.name).join('、')}`}
+>
+  <path class="rmap-line" d={d} pathLength="1" />
+  {
+    markers.map((m, i) =>
+      mini ? (
+        <circle class="rmap-dot" cx={m.px} cy={m.py} r="3.2" style={`--i:${i}`} />
+      ) : (
+        <a href={`#d-${route[i].date}`} aria-label={`${m.n}. ${route[i].name}`}>
+          {m.again && <line class="rmap-tie" x1={m.px} y1={m.py} x2={m.x} y2={m.y} />}
+          <g class="rmap-pt" style={`--i:${i}`}>
+            <circle class="rmap-hit" cx={m.x} cy={m.y} r="18" />
+            <circle class="rmap-n" cx={m.x} cy={m.y} r="10.5" />
+            <text x={m.x} y={m.y + 0.5} text-anchor="middle" dominant-baseline="central">
+              {m.n}
+            </text>
+          </g>
+        </a>
+      ),
+    )
+  }
+</svg>
+
+<style>
+  .rmap {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 320px;
+    overflow: visible;
+  }
+  .rmap-line {
+    fill: none;
+    stroke: var(--glow);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    opacity: 0.9;
+  }
+  .rmap.mini .rmap-line {
+    stroke-width: 1.6;
+    opacity: 0.7;
+  }
+  .rmap-dot {
+    fill: var(--glow);
+  }
+  .rmap-tie {
+    stroke: var(--glow);
+    stroke-width: 1;
+    opacity: 0.6;
+  }
+  .rmap-n {
+    fill: var(--glow);
+  }
+  .rmap text {
+    fill: var(--deep);
+    font: 700 11px var(--font-body);
+    font-variant-numeric: tabular-nums;
+  }
+  .rmap-hit {
+    fill: transparent;
+  }
+  a:focus-visible .rmap-n {
+    stroke: #fff;
+    stroke-width: 2;
+  }
+  /* 読み込み時に一度だけ、旅の順に線が伸びて印が灯る */
+  @media (prefers-reduced-motion: no-preference) {
+    .rmap-line {
+      animation: draw 2.4s cubic-bezier(0.5, 0, 0.2, 1) 0.2s both;
+    }
+    .rmap-pt,
+    .rmap-dot {
+      animation: pop 0.4s ease-out both;
+      animation-delay: calc(0.2s + var(--i) * 0.28s);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+</style>

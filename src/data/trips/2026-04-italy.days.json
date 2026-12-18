@@ -1,0 +1,1308 @@
+{
+ "cities": [
+  {
+   "id": "milano-1",
+   "roman": "Milano",
+   "name": "ミラノ",
+   "dates": "4月27日 — 4月28日朝",
+   "color": "#8B7A52"
+  },
+  {
+   "id": "roma",
+   "roman": "Roma",
+   "name": "ローマ",
+   "dates": "4月28日 — 4月30日",
+   "color": "#B33D20"
+  },
+  {
+   "id": "firenze",
+   "roman": "Firenze",
+   "name": "フィレンツェ",
+   "dates": "4月30日 — 5月3日",
+   "color": "#1F7A52"
+  },
+  {
+   "id": "venezia",
+   "roman": "Venezia",
+   "name": "ヴェネツィア",
+   "dates": "5月3日 — 5月5日",
+   "color": "#5047A0"
+  },
+  {
+   "id": "milano",
+   "roman": "Milano · Lago di Como",
+   "name": "ミラノ",
+   "dates": "5月5日〜5月6日 ／ サロンノ泊 5月7日 ／ 帰国 5月8日",
+   "color": "#8B7A52"
+  }
+ ],
+ "days": [
+  {
+   "date": "2026-04-26",
+   "dow": "日",
+   "label": "",
+   "city": null,
+   "items": [
+    {
+     "kind": "free",
+     "time": "〜16:00 ｜ 自由時間",
+     "title": "出発前 自由時間",
+     "note": "最終荷造り・近場散策など"
+    },
+    {
+     "kind": "move",
+     "stops": [
+      {
+       "time": "18:15",
+       "title": "成田",
+       "maps": [
+        {
+         "label": "成田国際空港",
+         "url": "https://maps.google.com/?q=Narita+International+Airport"
+        }
+       ],
+       "gap": "6h05m"
+      },
+      {
+       "time": "4/27 0:20",
+       "title": "アブダビ 着",
+       "note": "EY801 / 乗継 1h55m",
+       "gap": "5h30m"
+      },
+      {
+       "time": "4/27 7:45",
+       "title": "ミラノ(MXP)",
+       "note": "EY81"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-04-27",
+   "dow": "月",
+   "label": "ミラノ着・市内観光",
+   "city": "milano-1",
+   "items": [
+    {
+     "kind": "move",
+     "stops": [
+      {
+       "time": "7:45頃",
+       "title": "ミラノ(MXP) 着",
+       "note": "前セクションのフライト続き",
+       "gap": "50m"
+      },
+      {
+       "time": "8:45頃",
+       "title": "ミラノ中央駅 着",
+       "note": "Malpensa Express など。荷物はコインロッカーへ／または郊外ホテルに先に預けてから観光も可",
+       "maps": [
+        {
+         "label": "ミラノ中央駅",
+         "url": "https://maps.google.com/?q=Milano+Centrale+Station"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "meal",
+     "time": "9:00〜9:30",
+     "title": "朝カフェ",
+     "note": "中央駅周辺 or ドゥオモ方面でバール・コルネット"
+    },
+    {
+     "kind": "sight",
+     "time": "9:30〜12:00",
+     "title": "ガッレリア・スフォルツェスコ城（ドゥオモは15:00の予約枠で）",
+     "note": "ガッレリア散策・スフォルツェスコ城の中庭無料エリア。ドゥオモ外観は移動途中に立ち寄り可",
+     "maps": [
+      {
+       "label": "ガッレリア",
+       "url": "https://maps.google.com/?q=Galleria+Vittorio+Emanuele+II+Milano"
+      },
+      {
+       "label": "スフォルツェスコ城",
+       "url": "https://maps.google.com/?q=Castello+Sforzesco+Milan"
+      }
+     ]
+    },
+    {
+     "kind": "meal",
+     "time": "12:00〜13:30",
+     "title": "ランチ",
+     "note": "ブレラ周辺・ブライアンツァ通りなど",
+     "maps": [
+      {
+       "label": "ブレラ地区",
+       "url": "https://maps.google.com/?q=Brera+Milan"
+      }
+     ]
+    },
+    {
+     "kind": "sight",
+     "time": "13:30〜14:30",
+     "title": "ブレラ美術館 or 周辺散策 → ドゥオモへ移動",
+     "note": "好みでピナコテカ・ブレラ（要チケット）／路地裏カフェ。14:30頃ドゥオモへ向かう",
+     "maps": [
+      {
+       "label": "ブレラ美術館",
+       "url": "https://maps.google.com/?q=Pinacoteca+di+Brera+Milan"
+      }
+     ]
+    },
+    {
+     "kind": "ticket",
+     "time": "15:00〜17:00",
+     "title": "ドゥオモ（ミラノ大聖堂）",
+     "note": "15:00入場枠。テラス・屋上も含む",
+     "badge": {
+      "label": "予約済",
+      "tone": "ok"
+     },
+     "maps": [
+      {
+       "label": "ドゥオモ",
+       "url": "https://maps.google.com/?q=Duomo+di+Milano"
+      }
+     ]
+    },
+    {
+     "kind": "free",
+     "time": "17:00〜19:00 ｜ 約2時間",
+     "title": "ナヴィリオ運河周辺・自由時間",
+     "note": "運河沿いのカフェでアペリティーボ、夕暮れの散歩など",
+     "maps": [
+      {
+       "label": "ナヴィリオ運河",
+       "url": "https://maps.google.com/?q=Navigli+Milan"
+      }
+     ]
+    },
+    {
+     "kind": "meal",
+     "time": "19:00〜",
+     "title": "ディナー",
+     "note": "ナヴィリオ or 宿の近くでリーズナブルに"
+    },
+    {
+     "kind": "stay",
+     "time": "夜",
+     "title": "宿泊：モンツァ",
+     "note": "モンツァ駅 → ミラノ中央駅は Trenord で約15〜20分。翌4/28の11:15発に合わせ、9:30〜9:45頃モンツァ駅発を目安に",
+     "maps": [
+      {
+       "label": "ホテル地図",
+       "url": "https://maps.app.goo.gl/B5GknTNUGqjgTdMj6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-04-28",
+   "dow": "火",
+   "label": "ミラノ → ローマ",
+   "city": "roma",
+   "items": [
+    {
+     "kind": "stay",
+     "time": "9:30〜10:30頃",
+     "title": "チェックアウト → モンツァ駅 → ミラノ中央駅【4/27泊】",
+     "note": "モンツァ → ミラノ中央駅は Trenord で約15〜20分。11:15発の30分前にはホーム付近に",
+     "maps": [
+      {
+       "label": "モンツァ駅",
+       "url": "https://maps.google.com/?q=Monza+train+station"
+      },
+      {
+       "label": "ミラノ中央駅",
+       "url": "https://maps.google.com/?q=Milano+Centrale+Station"
+      }
+     ]
+    },
+    {
+     "kind": "move",
+     "stops": [
+      {
+       "time": "11:15",
+       "title": "ミラノ中央駅",
+       "maps": [
+        {
+         "label": "ミラノ中央駅",
+         "url": "https://maps.google.com/?q=Milano+Centrale+Station"
+        }
+       ],
+       "gap": "3h15m"
+      },
+      {
+       "time": "14:30",
+       "title": "ローマ・テルミニ",
+       "maps": [
+        {
+         "label": "ローマ・テルミニ",
+         "url": "https://maps.google.com/?q=Roma+Termini+Station"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "stay",
+     "time": "15:00〜",
+     "title": "チェックイン：Suite Artis Barberini",
+     "note": "Piazza Barberini 2、バルベリーニ広場目の前",
+     "maps": [
+      {
+       "label": "ホテル地図",
+       "url": "https://maps.google.com/?q=Piazza+Barberini+2+Rome+Italy"
+      }
+     ]
+    },
+    {
+     "kind": "sight",
+     "time": "17:00〜",
+     "title": "スペイン広場 → トレヴィの泉（夜景）",
+     "note": "夜のライトアップが幻想的。コインは右手で左肩越しに",
+     "maps": [
+      {
+       "label": "スペイン広場",
+       "url": "https://maps.google.com/?q=Piazza+di+Spagna+Rome"
+      },
+      {
+       "label": "トレヴィの泉",
+       "url": "https://maps.google.com/?q=Trevi+Fountain+Rome"
+      }
+     ]
+    },
+    {
+     "kind": "meal",
+     "time": "22:00〜",
+     "title": "ディナー（CiPASSO）",
+     "note": "メタスタシオ通り",
+     "badge": {
+      "label": "予約済",
+      "tone": "ok"
+     },
+     "maps": [
+      {
+       "label": "CiPASSO",
+       "url": "https://maps.google.com?q=CiPASSO,%20%E3%83%A1%E3%82%BF%E3%82%B9%E3%82%BF%E3%82%B7%E3%82%AA%E9%80%9A%E3%82%8A%20%E3%83%AD%E3%83%BC%E3%83%9E%20%E3%83%AD%E3%83%BC%E3%83%9E%E7%9C%8C%20%E3%82%A4%E3%82%BF%E3%83%AA%E3%82%A2&ftid=0x132f614297416091:0x31aeccf34c0e27fa"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-04-29",
+   "dow": "水",
+   "label": "ローマ終日",
+   "city": "roma",
+   "items": [
+    {
+     "kind": "stay",
+     "time": "6:15",
+     "title": "ホテル出発 → サン・ピエトロ大聖堂",
+     "note": "地下鉄 or バスで約40分"
+    },
+    {
+     "kind": "sight",
+     "time": "7:00〜7:50",
+     "title": "サン・ピエトロ大聖堂",
+     "note": "開門と同時に入場・予約不要。クーポラ登頂もおすすめ（有料）",
+     "maps": [
+      {
+       "label": "サン・ピエトロ大聖堂",
+       "url": "https://maps.google.com/?q=St+Peters+Basilica+Vatican"
+      }
+     ]
+    },
+    {
+     "kind": "ticket",
+     "time": "8:00〜10:30",
+     "title": "ヴァチカン美術館",
+     "note": "システィーナ礼拝堂も同チケットで入場可",
+     "badge": {
+      "label": "予約済",
+      "tone": "ok"
+     },
+     "maps": [
+      {
+       "label": "ヴァチカン美術館",
+       "url": "https://maps.google.com/?q=Vatican+Museums+Rome"
+      },
+      {
+       "label": "システィーナ礼拝堂",
+       "url": "https://maps.google.com/?q=Sistine+Chapel+Vatican"
+      }
+     ]
+    },
+    {
+     "kind": "meal",
+     "time": "11:00〜",
+     "title": "ランチ",
+     "note": "ヴァチカン周辺 or テスタッチョ地区へ移動",
+     "maps": [
+      {
+       "label": "テスタッチョ地区",
+       "url": "https://maps.google.com/?q=Testaccio+Rome"
+      }
+     ]
+    },
+    {
+     "kind": "free",
+     "time": "〜15:00 ｜ 約4時間",
+     "title": "自由時間",
+     "note": "テスタッチョ地区でのんびり。カフェ・市場めぐりや昼寝も"
+    },
+    {
+     "kind": "ticket",
+     "time": "15:00〜17:15",
+     "title": "コロッセオ・フォロ・ロマーノ",
+     "note": "coopculture.it 予約済 ／ 17:30の予約に間に合わせるため17:15頃退出",
+     "badge": {
+      "label": "予約済",
+      "tone": "ok"
+     },
+     "maps": [
+      {
+       "label": "コロッセオ",
+       "url": "https://maps.google.com/?q=Colosseum+Rome"
+      },
+      {
+       "label": "フォロ・ロマーノ",
+       "url": "https://maps.google.com/?q=Roman+Forum+Rome"
+      }
+     ]
+    },
+    {
+     "kind": "meal",
+     "tbd": true,
+     "time": "夜",
+     "title": "ディナー（トリュフパスタ）",
+     "badge": {
+      "label": "未定",
+      "tone": "tbd"
+     }
+    },
+    {
+     "kind": "sight",
+     "time": "20:00〜",
+     "title": "ヴィットーリオ・エマヌエーレ記念堂（夜景）",
+     "note": "テラスからローマ夜景。無料エリアあり・有料エレベーターも",
+     "maps": [
+      {
+       "label": "記念堂",
+       "url": "https://maps.google.com/?q=Altare+della+Patria+Rome"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-04-30",
+   "dow": "木",
+   "label": "チェックアウト → フィレンツェへ",
+   "city": "roma",
+   "items": [
+    {
+     "kind": "stay",
+     "time": "8:35",
+     "title": "ホテル出発 → パンテオン【チェックアウト日】",
+     "note": "徒歩約20分・8:55頃到着目安 ／ 荷物はフロントに預けて観光、12:55テルミニ発前に受取"
+    },
+    {
+     "kind": "sight",
+     "time": "9:00〜",
+     "title": "パンテオン → ナヴォーナ広場",
+     "note": "パンテオンは入場要事前予約・入場料あり",
+     "maps": [
+      {
+       "label": "パンテオン",
+       "url": "https://maps.google.com/?q=Pantheon+Rome"
+      },
+      {
+       "label": "ナヴォーナ広場",
+       "url": "https://maps.google.com/?q=Piazza+Navona+Rome"
+      }
+     ]
+    },
+    {
+     "kind": "meal",
+     "time": "11:00〜",
+     "title": "ランチ"
+    },
+    {
+     "kind": "move",
+     "stops": [
+      {
+       "time": "12:55",
+       "title": "ローマ・テルミニ",
+       "maps": [
+        {
+         "label": "ローマ・テルミニ",
+         "url": "https://maps.google.com/?q=Roma+Termini+Station"
+        }
+       ],
+       "gap": "1h35m"
+      },
+      {
+       "time": "14:31",
+       "title": "フィレンツェSMN",
+       "maps": [
+        {
+         "label": "フィレンツェSMN",
+         "url": "https://maps.google.com/?q=Firenze+Santa+Maria+Novella+Station"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-04-30",
+   "dow": "木",
+   "label": "フィレンツェ到着",
+   "city": "firenze",
+   "items": [
+    {
+     "kind": "stay",
+     "time": "15:00〜",
+     "title": "チェックイン：Relais Del Duomo",
+     "note": "Piazza dell'Olio 2、ドゥオモから徒歩1分",
+     "maps": [
+      {
+       "label": "ホテル地図",
+       "url": "https://maps.google.com/?q=Relais+Del+Duomo+Piazza+dell+Olio+2+Florence"
+      }
+     ]
+    },
+    {
+     "kind": "sight",
+     "time": "16:00〜",
+     "title": "ヴェッキオ橋 → ピアッツァーレ・ミケランジェロ（夕日）",
+     "note": "アルノ川沿いを歩いてヴェッキオ橋経由で丘へ。徒歩約30分",
+     "maps": [
+      {
+       "label": "ヴェッキオ橋",
+       "url": "https://maps.google.com/?q=Ponte+Vecchio+Florence"
+      },
+      {
+       "label": "ミケランジェロ広場",
+       "url": "https://maps.google.com/?q=Piazzale+Michelangelo+Florence"
+      }
+     ]
+    },
+    {
+     "kind": "meal",
+     "time": "19:30〜",
+     "title": "ディナー",
+     "note": "オルトラルノ地区でビステッカ・アッラ・フィオレンティーナ",
+     "maps": [
+      {
+       "label": "オルトラルノ地区",
+       "url": "https://maps.google.com/?q=Oltrarno+Florence"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-05-01",
+   "dow": "金",
+   "label": "チケットデー",
+   "city": "firenze",
+   "items": [
+    {
+     "kind": "stay",
+     "time": "8:00",
+     "title": "ホテル出発 → アカデミア美術館",
+     "note": "徒歩約15分・8:15頃到着目安"
+    },
+    {
+     "kind": "ticket",
+     "time": "8:15〜9:15",
+     "title": "アカデミア美術館（ダヴィデ像）",
+     "note": "Firenze Musei",
+     "badge": {
+      "label": "予約済",
+      "tone": "ok"
+     },
+     "maps": [
+      {
+       "label": "アカデミア美術館",
+       "url": "https://maps.google.com/?q=Galleria+Accademia+Florence"
+      }
+     ]
+    },
+    {
+     "kind": "free",
+     "time": "9:15〜10:15",
+     "title": "ウフィツィへ移動・周辺散策",
+     "note": "徒歩約20分。シニョーリア広場周辺でひと休みしながら向かう",
+     "maps": [
+      {
+       "label": "シニョーリア広場",
+       "url": "https://maps.google.com/?q=Piazza+della+Signoria+Florence"
+      }
+     ]
+    },
+    {
+     "kind": "ticket",
+     "time": "10:30〜12:30",
+     "title": "ウフィツィ美術館",
+     "note": "ボッティチェッリ「春」「ヴィーナスの誕生」。GW期間は混雑必至",
+     "badge": {
+      "label": "予約済",
+      "tone": "ok"
+     },
+     "maps": [
+      {
+       "label": "ウフィツィ美術館",
+       "url": "https://maps.google.com/?q=Uffizi+Gallery+Florence"
+      }
+     ]
+    },
+    {
+     "kind": "meal",
+     "time": "12:30〜",
+     "title": "ランチ（ビステッカ）",
+     "maps": [
+      {
+       "label": "レストラン",
+       "url": "https://maps.app.goo.gl/15EYpARY8sbfieFS8"
+      }
+     ]
+    },
+    {
+     "kind": "free",
+     "time": "〜15:00 ｜ 約2時間",
+     "title": "自由時間",
+     "note": "サン・ロレンツォ地区を散策、革市場や路地裏カフェなど"
+    },
+    {
+     "kind": "ticket",
+     "time": "15:00〜17:00",
+     "title": "Giotto Pass（ドゥオモ）",
+     "note": "クーポラ・鐘楼・洗礼堂を含む",
+     "badge": {
+      "label": "予約済",
+      "tone": "ok"
+     },
+     "maps": [
+      {
+       "label": "ドゥオモ",
+       "url": "https://maps.google.com/?q=Florence+Cathedral+Duomo"
+      },
+      {
+       "label": "ジョットの鐘楼",
+       "url": "https://maps.google.com/?q=Giottos+Campanile+Florence"
+      }
+     ]
+    },
+    {
+     "kind": "free",
+     "time": "17:00〜19:30 ｜ 約2時間半",
+     "title": "自由時間",
+     "note": "ヴェッキオ橋周辺でショッピング、カフェでひと休みなど"
+    },
+    {
+     "kind": "meal",
+     "time": "19:30〜",
+     "title": "ディナー"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-02",
+   "dow": "土",
+   "label": "トスカーナ田園ドライブ",
+   "city": "firenze",
+   "items": [
+    {
+     "kind": "stay",
+     "time": "9:10",
+     "title": "ホテル出発 → フィレンツェ空港（レンタカー受取）",
+     "note": "タクシーで約35分・9:50頃到着目安"
+    },
+    {
+     "kind": "move",
+     "stops": [
+      {
+       "time": "10:00",
+       "title": "フィレンツェ空港 — レンタカー受取",
+       "maps": [
+        {
+         "label": "フィレンツェ空港",
+         "url": "https://maps.google.com/?q=Florence+Airport+Amerigo+Vespucci"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "sight",
+     "time": "〜夕方",
+     "title": "シエナ・ピエンツァ方面ドライブ",
+     "note": "Val d'Orciaの糸杉並木、シエナのカンポ広場、ピエンツァ旧市街",
+     "maps": [
+      {
+       "label": "シエナ・カンポ広場",
+       "url": "https://maps.google.com/?q=Piazza+del+Campo+Siena"
+      },
+      {
+       "label": "ピエンツァ",
+       "url": "https://maps.google.com/?q=Pienza+Tuscany"
+      },
+      {
+       "label": "Val d'Orcia",
+       "url": "https://maps.google.com/?q=Val+d+Orcia+Tuscany"
+      }
+     ]
+    },
+    {
+     "kind": "stay",
+     "time": "夕方〜",
+     "title": "チェックイン：dimora gentile BnB",
+     "maps": [
+      {
+       "label": "ホテル地図",
+       "url": "https://maps.google.com/?q=Dimora+Gentile+BnB+Tuscany"
+      }
+     ]
+    },
+    {
+     "kind": "meal",
+     "time": "夜",
+     "title": "ディナー",
+     "note": "トスカーナの農家料理・地元ワインを"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-03",
+   "dow": "日",
+   "label": "ヴェネツィアへ",
+   "city": "firenze",
+   "items": [
+    {
+     "kind": "stay",
+     "time": "11:15",
+     "title": "BnB出発 → フィレンツェ空港（レンタカー返却）【チェックアウト日】",
+     "note": "車で約1.5時間・12:45頃到着目安 ／ チェックアウト後に出発"
+    },
+    {
+     "kind": "move",
+     "stops": [
+      {
+       "time": "〜13:00",
+       "title": "フィレンツェ空港 — レンタカー返却",
+       "note": "返却は15:00まで。余裕を持って13時着を目標に",
+       "maps": [
+        {
+         "label": "フィレンツェ空港",
+         "url": "https://maps.google.com/?q=Florence+Airport+Amerigo+Vespucci"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "free",
+     "time": "13:00〜16:20 ｜ 約3時間",
+     "title": "自由時間",
+     "note": "空港周辺でのんびり or フィレンツェ中心部に戻って最後の散策も"
+    },
+    {
+     "kind": "move",
+     "stops": [
+      {
+       "time": "16:20",
+       "title": "フィレンツェSMN",
+       "maps": [
+        {
+         "label": "フィレンツェSMN",
+         "url": "https://maps.google.com/?q=Firenze+Santa+Maria+Novella+Station"
+        }
+       ],
+       "gap": "2h15m"
+      },
+      {
+       "time": "18:35",
+       "title": "ヴェネツィア・サンタルチア",
+       "maps": [
+        {
+         "label": "ヴェネツィアSL駅",
+         "url": "https://maps.google.com/?q=Venezia+Santa+Lucia+Station"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "stay",
+     "time": "〜19:30",
+     "title": "チェックイン：Residenza Favaro",
+     "note": "San Marco 2259 (Calle Pedrocchi)",
+     "maps": [
+      {
+       "label": "ホテル地図",
+       "url": "https://maps.google.com/?q=Residenza+Favaro+San+Marco+2259+Venice"
+      }
+     ]
+    },
+    {
+     "kind": "meal",
+     "time": "19:50〜20:50",
+     "title": "ディナー",
+     "note": "ホテル周辺（サンマルコ近辺）で。選び放題のエリア"
+    },
+    {
+     "kind": "sight",
+     "time": "21:00〜21:40",
+     "title": "サン・マルコ広場（夜）",
+     "note": "初日はここメイン。夜の雰囲気が格別",
+     "maps": [
+      {
+       "label": "サン・マルコ広場",
+       "url": "https://maps.google.com/?q=Piazza+San+Marco+Venice"
+      }
+     ]
+    },
+    {
+     "kind": "sight",
+     "time": "21:45〜22:20",
+     "title": "リアルト橋（夜景）",
+     "note": "夜は人が少なく夜景も美しい",
+     "maps": [
+      {
+       "label": "リアルト橋",
+       "url": "https://maps.google.com/?q=Rialto+Bridge+Venice"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-05-04",
+   "dow": "月",
+   "label": "ヴェネツィア フル観光",
+   "city": "venezia",
+   "items": [
+    {
+     "kind": "meal",
+     "time": "9:00〜9:40",
+     "title": "朝ごはん"
+    },
+    {
+     "kind": "sight",
+     "time": "10:00〜11:00",
+     "title": "フェニーチェ劇場 見学",
+     "note": "ホテルから徒歩2分",
+     "maps": [
+      {
+       "label": "フェニーチェ劇場",
+       "url": "https://maps.google.com/?q=Teatro+La+Fenice+Venice"
+      }
+     ]
+    },
+    {
+     "kind": "free",
+     "time": "11:00〜12:30 ｜ 約1時間半",
+     "title": "街ブラ（自由時間）",
+     "note": "迷いながら歩くのが一番価値ある"
+    },
+    {
+     "kind": "meal",
+     "time": "12:30〜13:30",
+     "title": "ランチ（リアルト周辺）",
+     "maps": [
+      {
+       "label": "リアルト周辺",
+       "url": "https://maps.google.com/?q=Rialto+Bridge+Venice"
+      }
+     ]
+    },
+    {
+     "kind": "sight",
+     "time": "13:30〜14:30",
+     "title": "リアルト橋周辺散策（昼）",
+     "maps": [
+      {
+       "label": "リアルト橋",
+       "url": "https://maps.google.com/?q=Rialto+Bridge+Venice"
+      }
+     ]
+    },
+    {
+     "kind": "sight",
+     "time": "15:10〜15:40",
+     "title": "ヴェネツィアのバンクシー作品",
+     "maps": [
+      {
+       "label": "バンクシー作品",
+       "url": "https://maps.app.goo.gl/Zq7vhwHAabbWPP497"
+      }
+     ]
+    },
+    {
+     "kind": "free",
+     "time": "15:40〜16:20 ｜ 約40分",
+     "title": "カフェ休憩"
+    },
+    {
+     "kind": "sight",
+     "time": "16:30〜17:00",
+     "title": "ゴンドラ乗船（30分）",
+     "note": "夕方前のベストタイミング",
+     "maps": [
+      {
+       "label": "ゴンドラ乗り場",
+       "url": "https://maps.google.com/?q=Gondola+Venice"
+      }
+     ]
+    },
+    {
+     "kind": "free",
+     "time": "17:15〜18:00 ｜ 約45分",
+     "title": "ホテルで休憩"
+    },
+    {
+     "kind": "meal",
+     "time": "18:30〜",
+     "title": "友人と合流・ディナー",
+     "note": "合流場所・店は現地で調整"
+    },
+    {
+     "kind": "free",
+     "time": "20:30〜21:00 ｜ 余裕あれば",
+     "title": "サン・マルコ広場 再訪（夜）",
+     "note": "2回目はまた別の雰囲気",
+     "maps": [
+      {
+       "label": "サン・マルコ広場",
+       "url": "https://maps.google.com/?q=Piazza+San+Marco+Venice"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-05-05",
+   "dow": "火",
+   "label": "ヴェネツィア → ミラノ",
+   "city": "venezia",
+   "items": [
+    {
+     "kind": "meal",
+     "time": "9:00〜10:00",
+     "title": "朝ごはん"
+    },
+    {
+     "kind": "sight",
+     "time": "10:00〜11:30",
+     "title": "ラスト散歩（サンマルコ周辺・お土産）",
+     "maps": [
+      {
+       "label": "サンマルコ周辺",
+       "url": "https://maps.google.com/?q=Piazza+San+Marco+Venice"
+      }
+     ]
+    },
+    {
+     "kind": "free",
+     "time": "11:30〜12:15 ｜ 約45分",
+     "title": "ホテル戻り・荷物まとめ"
+    },
+    {
+     "kind": "stay",
+     "time": "12:15",
+     "title": "ホテル出発 → ヴェネツィア・サンタルチア駅【チェックアウト日】",
+     "note": "ヴァポレット約45分・13:00頃到着目安 ／ チェックアウト後に出発"
+    },
+    {
+     "kind": "move",
+     "stops": [
+      {
+       "time": "13:57",
+       "title": "ヴェネツィア・サンタルチア",
+       "maps": [
+        {
+         "label": "ヴェネツィアSL駅",
+         "url": "https://maps.google.com/?q=Venezia+Santa+Lucia+Station"
+        }
+       ],
+       "gap": "2h30m"
+      },
+      {
+       "time": "16:25",
+       "title": "ミラノ中央駅",
+       "maps": [
+        {
+         "label": "ミラノ中央駅",
+         "url": "https://maps.google.com/?q=Milano+Centrale+Station"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-05-05",
+   "dow": "火",
+   "label": "ミラノ到着夜",
+   "city": "milano",
+   "items": [
+    {
+     "kind": "stay",
+     "time": "〜17:00",
+     "title": "チェックイン：ホテルベルーナ",
+     "note": "Via Napo Torriani 18、中央駅すぐ",
+     "maps": [
+      {
+       "label": "ホテル地図",
+       "url": "https://maps.google.com/?q=Via+Napo+Torriani+18+Milan"
+      }
+     ]
+    },
+    {
+     "kind": "meal",
+     "time": "19:30〜",
+     "title": "ディナー",
+     "note": "ナヴィリオ運河沿いのアペリティーボ〜ディナーが定番",
+     "maps": [
+      {
+       "label": "ナヴィリオ運河",
+       "url": "https://maps.google.com/?q=Navigli+Milan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-05-06",
+   "dow": "水",
+   "label": "ゆったり・自由日（ミラノ）",
+   "city": "milano",
+   "items": [
+    {
+     "kind": "free",
+     "time": "午前 ｜ 自由",
+     "title": "のんびり朝〜昼",
+     "note": "4/27に回した観光の再訪、買い物の続き、カフェ、ホテル近くの散歩など。体調・気分で調整",
+     "maps": [
+      {
+       "label": "ドゥオモ",
+       "url": "https://maps.google.com/?q=Duomo+di+Milano"
+      },
+      {
+       "label": "ナヴィリオ運河",
+       "url": "https://maps.google.com/?q=Navigli+Milan"
+      }
+     ]
+    },
+    {
+     "kind": "free",
+     "time": "午後 ｜ 自由",
+     "title": "午後も自由",
+     "note": "翌5/7は早朝からコモ湖。無理せず早めに休んでもよい日"
+    },
+    {
+     "kind": "meal",
+     "time": "夜",
+     "title": "食事（任意）",
+     "note": "軽めのアペリティーボだけでも可"
+    },
+    {
+     "kind": "stay",
+     "time": "夜",
+     "title": "宿泊：ホテルベルーナ（ミラノ中央駅）",
+     "note": "コモ湖へは駅近からそのまま移動しやすい",
+     "maps": [
+      {
+       "label": "ホテル地図",
+       "url": "https://maps.google.com/?q=Via+Napo+Torriani+18+Milan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-05-07",
+   "dow": "木",
+   "label": "コモ湖（午前：バルビアネッロ → 午後：ベラジオ・ヴァレンナ）／サロンノ泊",
+   "city": "milano",
+   "items": [
+    {
+     "kind": "stay",
+     "time": "6:40",
+     "title": "ホテル出発 → ミラノ中央駅",
+     "note": "バルビアネッロは午後は混みやすいので、開館直後〜午前中の枠を狙う。早めの出発推奨"
+    },
+    {
+     "kind": "move",
+     "stops": [
+      {
+       "time": "7:05頃",
+       "title": "ミラノ中央駅 発 → Como S. Giovanni",
+       "note": "ヴァレンナ直行せず、まずコモへ。レンノ（バルビアネッロ側）に午前で入る動線",
+       "maps": [
+        {
+         "label": "ミラノ中央駅",
+         "url": "https://maps.google.com/?q=Milano+Centrale+Station"
+        }
+       ],
+       "gap": "約40m"
+      },
+      {
+       "time": "7:45頃",
+       "title": "Como S. Giovanni 着",
+       "maps": [
+        {
+         "label": "Como S. Giovanni",
+         "url": "https://maps.google.com/?q=Como+San+Giovanni+Station"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "move",
+     "stops": [
+      {
+       "time": "8:00頃〜",
+       "title": "Como → レンノ（Lenno）",
+       "note": "ASF C10 バス（コモ〜メナッジオ方面・レンノ停車）または Navigazione の湖船。早朝〜午前の便は前日に時刻表で確定。バス停は駅近の案内に従う",
+       "maps": [
+        {
+         "label": "レンノ",
+         "url": "https://maps.google.com/?q=Lenno+Lake+Como"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "sight",
+     "time": "9:00〜11:00",
+     "title": "Villa del Balbianello（バルビアネッロ邸）",
+     "note": "混雑回避のため開館直後〜午前の入場時間で予約（FAI公式・時間指定）。レンノ港からシャトルボート（有料・季節）または徒歩の案内に従う",
+     "badge": {
+      "label": "要予約・午前枠",
+      "tone": "warn"
+     },
+     "maps": [
+      {
+       "label": "Villa del Balbianello",
+       "url": "https://maps.google.com/?q=Villa+del+Balbianello+Lenno+Italy"
+      }
+     ]
+    },
+    {
+     "kind": "move",
+     "stops": [
+      {
+       "time": "11:15頃",
+       "title": "フェリーでベラジオへ",
+       "note": "レンノ港発。ダイヤで接続を確認",
+       "gap": "約30〜40m"
+      },
+      {
+       "time": "11:55頃",
+       "title": "ベラジオ着",
+       "maps": [
+        {
+         "label": "ベラジオ",
+         "url": "https://maps.google.com/?q=Bellagio+Lake+Como"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "meal",
+     "time": "12:15〜13:30",
+     "title": "ランチ",
+     "maps": [
+      {
+       "label": "ベラジオ",
+       "url": "https://maps.google.com/?q=Bellagio+Lake+Como"
+      }
+     ]
+    },
+    {
+     "kind": "sight",
+     "time": "13:45〜15:00",
+     "title": "Villa Melzi d'Eril 庭園",
+     "note": "湖畔に広がる19世紀の貴族の庭園。ツツジ・睡蓮が美しく、5月は花が見頃。入場料あり（€8前後）",
+     "maps": [
+      {
+       "label": "Villa Melzi d'Eril",
+       "url": "https://maps.google.com/?q=Villa+Melzi+Bellagio"
+      }
+     ]
+    },
+    {
+     "kind": "sight",
+     "time": "15:00〜16:00",
+     "title": "ベラジオ街散策",
+     "note": "石畳の坂道・路地・ショッピング。絹製品やみやげなど",
+     "maps": [
+      {
+       "label": "ベラジオ",
+       "url": "https://maps.google.com/?q=Bellagio+Lake+Como"
+      }
+     ]
+    },
+    {
+     "kind": "move",
+     "stops": [
+      {
+       "time": "16:10頃",
+       "title": "フェリーでヴァレンナへ",
+       "gap": "20m"
+      },
+      {
+       "time": "16:30頃",
+       "title": "ヴァレンナ着",
+       "maps": [
+        {
+         "label": "ヴァレンナ",
+         "url": "https://maps.google.com/?q=Varenna+Lake+Como"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "sight",
+     "time": "16:45〜18:00",
+     "title": "Villa Monastero",
+     "note": "閉館時刻は季節で変わる。間に合わなければ外観〜湖畔のみに短縮。入場料あり",
+     "maps": [
+      {
+       "label": "Villa Monastero",
+       "url": "https://maps.app.goo.gl/pEdsYmUZm7hK94Xr9"
+      }
+     ]
+    },
+    {
+     "kind": "move",
+     "stops": [
+      {
+       "time": "18:15頃〜",
+       "title": "ヴァレンナ → サロンノ",
+       "note": "ヴァレンナ・エジーノ駅からレッコ方面へ乗車し、レッコ or ミラノ経由でサロンノへ。乗り換え含め約1.5〜2時間。当日ダイヤは前日に確認を",
+       "maps": [
+        {
+         "label": "Varenna Esino",
+         "url": "https://maps.google.com/?q=Varenna+Esino+Station"
+        },
+        {
+         "label": "サロンノ駅",
+         "url": "https://maps.google.com/?q=Saronno+train+station+Italy"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "stay",
+     "time": "20:00〜20:30頃",
+     "title": "チェックイン：サロンノ",
+     "note": "翌5/8は Malpensa Express がサロンノ停車。MXP空港まで約25〜35分と好アクセス",
+     "maps": [
+      {
+       "label": "ホテル地図",
+       "url": "https://maps.app.goo.gl/MaofBiDorANSc74w7"
+      }
+     ]
+    },
+    {
+     "kind": "meal",
+     "time": "20:30〜",
+     "title": "ディナー",
+     "note": "サロンノ市内で軽めに"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-08",
+   "dow": "金",
+   "label": "帰国（サロンノ発）",
+   "city": "milano",
+   "items": [
+    {
+     "kind": "stay",
+     "time": "8:30〜9:00頃",
+     "title": "ホテル出発 → サロンノ駅【チェックアウト日】",
+     "note": "サロンノ泊。荷物は前夜にまとめておく。サロンノ駅まで徒歩〜約10分程度",
+     "maps": [
+      {
+       "label": "サロンノ駅",
+       "url": "https://maps.google.com/?q=Saronno+train+station+Italy"
+      }
+     ]
+    },
+    {
+     "kind": "move",
+     "stops": [
+      {
+       "time": "9:00〜9:10頃",
+       "title": "サロンノ → マルペンサ空港(MXP)",
+       "note": "Malpensa Express（Trenord）。T1／T2 はフライトに合わせる。前日にダイヤ確認を",
+       "maps": [
+        {
+         "label": "サロンノ駅",
+         "url": "https://maps.google.com/?q=Saronno+train+station+Italy"
+        }
+       ],
+       "gap": "約25〜35m"
+      },
+      {
+       "time": "9:35〜9:45頃",
+       "title": "マルペンサ空港 着",
+       "note": "フライト11:40の約2時間前に到着",
+       "maps": [
+        {
+         "label": "MXP空港",
+         "url": "https://maps.google.com/?q=Milan+Malpensa+Airport"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "move",
+     "stops": [
+      {
+       "time": "11:40",
+       "title": "ミラノ(MXP)",
+       "gap": "8h"
+      },
+      {
+       "time": "19:40",
+       "title": "アブダビ 着",
+       "note": "EY82 / 乗継 1h45m",
+       "gap": "9h10m"
+      },
+      {
+       "time": "5/9 12:35",
+       "title": "成田",
+       "note": "EY802",
+       "maps": [
+        {
+         "label": "成田国際空港",
+         "url": "https://maps.google.com/?q=Narita+International+Airport"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

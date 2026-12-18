@@ -1,0 +1,94 @@
+---
+import Icon from './Icon.astro';
+import { splitNote, splitTime, startMinutes, type Item } from '../lib/trip';
+
+interface Props {
+  item: Item;
+}
+const { item } = Astro.props;
+
+const MODE_ICON = { rail: 'train', bus: 'bus', flight: 'plane', other: 'route' } as const;
+const KIND_ICON = { sight: 'pin', meal: 'meal', stay: 'bed', ticket: 'ticket', free: 'clock', move: 'route' } as const;
+
+// 乗り換え付きの移動は、地名から乗り物を推測する
+function guessMode(stops: NonNullable<Item['stops']>) {
+  const text = stops.map((s) => s.title).join(' ');
+  if (/空港|成田|羽田|アブダビ|Airport/i.test(text)) return 'flight';
+  if (/駅|Termini|Centrale/i.test(text)) return 'rail';
+  return 'other';
+}
+const mode = item.mode ?? (item.stops ? guessMode(item.stops) : 'other');
+const icon = item.kind === 'move' ? MODE_ICON[mode] : KIND_ICON[item.kind];
+
+const time = splitTime(item.stops ? undefined : item.time);
+const hasTime = time.main && time.main !== '—';
+const start = startMinutes(item);
+const noteParts = item.note ? splitNote(item.note) : [];
+---
+
+<li
+  class:list={['it', `k-${item.kind}`, { tbd: item.tbd, legged: !!item.stops }]}
+  data-start={start ?? undefined}
+>
+  <div class="it-time">
+    {hasTime && <span>{time.main}</span>}
+    {time.to && <span class="to">{time.to}</span>}
+  </div>
+  <div class="it-node"><Icon name={icon} size={15} /></div>
+  <div class="it-body">
+    {
+      item.stops ? (
+        <ol class="legs">
+          {item.stops.map((s) => (
+            <>
+              <li class="leg">
+                <span class="leg-time">{s.time}</span>
+                <div>
+                  <p class="it-title">
+                    {s.title}
+                    {s.badge && <span class={`badge b-${s.badge.tone}`}>{s.badge.label}</span>}
+                  </p>
+                  {s.note && <p class="it-note">{s.note}</p>}
+                  {s.maps && (
+                    <div class="maps">
+                      {s.maps.map((m) => (
+                        <a class="map" href={m.url} target="_blank" rel="noopener">
+                          <Icon name="pin" size={13} />
+                          {m.label}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </li>
+              {s.gap && <li class="leg-gap">{s.gap}</li>}
+            </>
+          ))}
+        </ol>
+      ) : (
+        <>
+          <p class="it-title">
+            {item.title}
+            {item.badge && <span class={`badge b-${item.badge.tone}`}>{item.badge.label}</span>}
+            {time.tag && <span class="badge b-free">{time.tag}</span>}
+          </p>
+          {noteParts.length > 0 && (
+            <p class="it-note">
+              {noteParts.map((p) => (p.flag ? <mark class="chk">{p.text}</mark> : p.text))}
+            </p>
+          )}
+          {item.maps && (
+            <div class="maps">
+              {item.maps.map((m) => (
+                <a class="map" href={m.url} target="_blank" rel="noopener">
+                  <Icon name="pin" size={13} />
+                  {m.label}
+                </a>
+              ))}
+            </div>
+          )}
+        </>
+      )
+    }
+  </div>
+</li>

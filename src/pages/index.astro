@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import RouteMap from '../components/RouteMap.astro';
+import { trips } from '../data/trips';
+
+const names = (route: { name: string }[]) => route.map((p) => p.name).filter((n, i, a) => a.indexOf(n) === i).join(' – ');
+---
+
+<Base title="Itinerary" description="旅のしおりの一覧" bodyClass="home">
+  <main class="wrap">
+    <header class="home-head">
+      <h1>Itinerary</h1>
+      <p>旅のしおり</p>
+    </header>
+    <ul class="cards">
+      {
+        trips.map((t) => (
+          <li>
+            <a
+              class="card"
+              href={`/trips/${t.slug}/`}
+              data-start={t.start}
+              data-end={t.end}
+              style={`--deep:${t.theme.deep};--glow:${t.theme.glow}`}
+            >
+              <span class="status" data-status />
+              <div class="card-map" aria-hidden="true">
+                <RouteMap route={t.route} mini />
+              </div>
+              <div class="card-body">
+                <h2>{t.title}</h2>
+                <p class="card-dates">{t.dateLabel}</p>
+                <p class="card-tag">{names(t.route)}</p>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</Base>
+
+<script>
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const d = new Date();
+  const today = new URLSearchParams(location.search).get('today') ?? `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const between = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
+
+  document.querySelectorAll<HTMLElement>('.card').forEach((card) => {
+    const { start = '', end = '' } = card.dataset;
+    const status = card.querySelector<HTMLElement>('[data-status]');
+    if (!status) return;
+    if (today < start) status.textContent = `出発まで${between(today, start)}日`;
+    else if (today <= end) status.textContent = '旅行中';
+    else {
+      status.textContent = '旅の記録';
+      card.classList.add('is-past');
+    }
+  });
+</script>

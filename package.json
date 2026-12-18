@@ -2,10 +2,21 @@
   "name": "itinerary",
   "private": true,
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "icons": "node scripts/make-icons.mjs",
+    "check": "astro check",
+    "deploy": "astro build && wrangler deploy"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "linkedom": "^0.18.15",
+    "typescript": "^6.0.3",
     "wrangler": "^4"
+  },
+  "dependencies": {
+    "astro": "^7.5.2",
+    "sharp": "^0.35.6"
   }
 }

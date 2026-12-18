@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- 仮のアイコン。assets/icon.png（1024×1024、透過なし）を置くと、そちらが優先される -->
+  <rect width="1024" height="1024" fill="#11302A"/>
+  <path d="M262 724C392 724 380 556 512 556S650 410 764 338" fill="none" stroke="#F0A8B4" stroke-width="40" stroke-linecap="round"/>
+  <circle cx="262" cy="724" r="48" fill="#F4F6F5"/>
+  <circle cx="512" cy="556" r="38" fill="#F0A8B4"/>
+  <circle cx="764" cy="338" r="74" fill="#F0A8B4"/>
+  <circle cx="764" cy="338" r="26" fill="#11302A"/>
+</svg>

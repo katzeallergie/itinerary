@@ -1,0 +1,300 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import RouteMap from '../../components/RouteMap.astro';
+import TripItem from '../../components/TripItem.astro';
+import { trips } from '../../data/trips';
+import { dayNum, md, monthNum, sectionsOf, type Day, type Trip } from '../../lib/trip';
+
+export function getStaticPaths() {
+  return trips.map((trip) => ({ params: { slug: trip.slug }, props: { trip } }));
+}
+const { trip } = Astro.props as { trip: Trip };
+
+const sections = sectionsOf(trip);
+const colorOf = (id: string | null) => trip.cities.find((c) => c.id === id)?.color;
+
+// 日付ナビ。同じ日が2ブロックある日（都市をまたぐ日）は1つにまとめる
+const chips: { date: string; dow: string; num: number; month: number; color?: string }[] = [];
+for (const d of trip.days) {
+  if (chips.some((c) => c.date === d.date)) continue;
+  chips.push({ date: d.date, dow: d.dow, num: dayNum(d.date), month: monthNum(d.date), color: colorOf(d.city) });
+}
+
+const seen = new Map<string, number>();
+const blockId = (d: Day) => {
+  const n = (seen.get(d.date) ?? 0) + 1;
+  seen.set(d.date, n);
+  return n === 1 ? `d-${d.date}` : `d-${d.date}-${n}`;
+};
+
+const range = (days: Day[]) => {
+  const a = days[0].date;
+  const b = days[days.length - 1].date;
+  return a === b ? md(a) : `${md(a)} – ${md(b)}`;
+};
+const hasFree = trip.days.some((d) => d.items.some((i) => i.kind === 'free'));
+const legend = [
+  ['--c-move', '移動'],
+  ['--c-sight', '観光'],
+  ['--c-meal', '食事'],
+  ['--c-stay', '宿'],
+  ['--c-ticket', 'チケット'],
+];
+const bodyStyle = `--deep:${trip.theme.deep};--glow:${trip.theme.glow};--accent:${trip.theme.accent}`;
+const title = `${trip.title.replace('\n', ' ')} | Itinerary`;
+---
+
+<Base
+  title={title}
+  description={trip.description}
+  themeColor={trip.theme.themeColor}
+  bodyClass="trip"
+  bodyStyle={bodyStyle}
+  image={`/og/${trip.slug}.png`}
+>
+  <div data-trip data-start={trip.start} data-end={trip.end} data-title={trip.title.replace('\n', ' ')}>
+    <header class="hero">
+      <div class="wrap">
+        <div class="hero-top">
+          <a class="circle-btn" href="/" aria-label="旅の一覧へ"><Icon name="back" size={20} /></a>
+          <span class="status" data-status></span>
+        </div>
+        <h1>{trip.title}</h1>
+        <p class="hero-eyebrow">{trip.eyebrow}</p>
+        <p class="hero-dates">{trip.dateLabel}<span> · {trip.nights}泊</span></p>
+        <p class="hero-tag">{trip.tagline}</p>
+
+        <div class="route">
+          <ol class="route-list">
+            {
+              trip.route.map((p, i) => (
+                <li>
+                  <a href={`#d-${p.date}`}>
+                    <span class="route-n">{i + 1}</span>
+                    <span>
+                      <span class="route-name">{p.roman}</span>
+                      <span class="route-sub">
+                        {p.name} · {p.dates}
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+          <RouteMap route={trip.route} />
+        </div>
+      </div>
+    </header>
+
+    <div class="daybar">
+      <nav class="chips" aria-label="日付" data-chips>
+        {
+          chips.map((c, i) => (
+            <>
+              {(i === 0 || chips[i - 1].month !== c.month) && <span class="mon">{c.month}月</span>}
+              <a class="chip" href={`#d-${c.date}`} data-date={c.date} style={c.color ? `--c:${c.color}` : undefined}>
+                <small>{c.dow}</small>
+                <b>{c.num}</b>
+              </a>
+            </>
+          ))
+        }
+      </nav>
+    </div>
+
+    <main class="wrap">
+      <div class="tools">
+        <div class="legend" aria-label="色の見方">
+          {
+            legend.map(([v, label]) => (
+              <span style={`--k:var(${v})`}>
+                <i class="dot" />
+                {label}
+              </span>
+            ))
+          }
+        </div>
+        {
+          hasFree && (
+            <label class="switch">
+              <span>自由時間を表示</span>
+              <input type="checkbox" data-free checked />
+            </label>
+          )
+        }
+      </div>
+    </main>
+
+    {
+      sections.map((sec) => (
+        <section class="sec" id={`sec-${sec.key}`} style={sec.city ? `--c:${sec.city.color}` : undefined}>
+          <div class="wrap">
+            <header class="sec-head">
+              <h2 class="sec-roman">{sec.city ? sec.city.roman : sec.type === 'depart' ? 'Departure' : 'Return'}</h2>
+              <p class="sec-sub">
+                <b>{sec.city ? sec.city.name : sec.type === 'depart' ? '出発' : '帰国'}</b>
+                <span>{sec.city?.dates ?? range(sec.days)}</span>
+              </p>
+            </header>
+            {sec.days.map((day) => (
+              <article class="day" id={blockId(day)} data-date={day.date}>
+                <header class="day-head">
+                  <div class="dnum">{dayNum(day.date)}</div>
+                  <div class="dmeta">
+                    <small>
+                      {monthNum(day.date)}月{dayNum(day.date)}日 {day.dow}曜日
+                    </small>
+                    {day.label && <h3>{day.label}</h3>}
+                  </div>
+                  <span class="today-pill">今日</span>
+                </header>
+                <ol class="items">
+                  {day.items.map((item) => (
+                    <TripItem item={item} />
+                  ))}
+                </ol>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+
+    <footer class="wrap">
+      <div class="foot">
+        <div class="foot-actions">
+          <button class="btn" data-share type="button"><Icon name="share" size={17} /><span>この旅を共有</span></button>
+          <a class="btn ghost" href="/">一覧へ</a>
+        </div>
+        <p>{trip.footer}</p>
+      </div>
+    </footer>
+
+    <button class="fab" data-today type="button"><Icon name="locate" size={18} />今日へ</button>
+  </div>
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-trip]');
+
+  if (root) {
+    const { start = '', end = '', title = '' } = root.dataset;
+    const params = new URLSearchParams(location.search);
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const real = new Date();
+    // ?today=2026-12-21&time=14:30 で、その日時に見たときの表示を確認できる
+    const todayIso = params.get('today') ?? `${real.getFullYear()}-${pad(real.getMonth() + 1)}-${pad(real.getDate())}`;
+    const clock = () => {
+      const t = params.get('time');
+      if (t) {
+        const [h, m] = t.split(':').map(Number);
+        return h * 60 + m;
+      }
+      const n = new Date();
+      return n.getHours() * 60 + n.getMinutes();
+    };
+    const daysBetween = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
+
+    // 状態の表示
+    const status = document.querySelector<HTMLElement>('[data-status]');
+    if (status) {
+      if (todayIso < start) status.textContent = `出発まで${daysBetween(todayIso, start)}日`;
+      else if (todayIso <= end) status.textContent = `旅行中・${daysBetween(start, todayIso) + 1}日目`;
+      else status.textContent = '旅の記録';
+    }
+
+    const blocks = [...document.querySelectorAll<HTMLElement>('.day')];
+    const chipsEl = document.querySelector<HTMLElement>('[data-chips]');
+    const chipOf = (date: string) => chipsEl?.querySelector<HTMLElement>(`.chip[data-date="${date}"]`) ?? null;
+
+    // 今日の印と「いま」の位置
+    const todayBlocks = blocks.filter((b) => b.dataset.date === todayIso);
+    todayBlocks.forEach((b) => b.classList.add('is-today'));
+    chipOf(todayIso)?.classList.add('is-today');
+    const markNow = () => {
+      const now = clock();
+      for (const block of todayBlocks) {
+        const items = [...block.querySelectorAll<HTMLElement>('.it')];
+        let current = -1;
+        items.forEach((el, i) => {
+          if (el.dataset.start !== undefined && Number(el.dataset.start) <= now) current = i;
+        });
+        items.forEach((el, i) => {
+          el.classList.toggle('is-past', i < current);
+          el.classList.toggle('is-now', i === current);
+        });
+      }
+    };
+    if (todayBlocks.length) {
+      markNow();
+      if (!params.get('time')) setInterval(markNow, 60_000);
+    }
+
+    // 見ている日付をナビに反映
+    const setActive = (date: string) => {
+      chipsEl?.querySelectorAll('.chip').forEach((c) => c.classList.toggle('is-active', (c as HTMLElement).dataset.date === date));
+      const chip = chipOf(date);
+      if (chip && chipsEl) {
+        chipsEl.scrollTo({ left: chip.offsetLeft - chipsEl.clientWidth / 2 + chip.clientWidth / 2, behavior: 'smooth' });
+      }
+    };
+    const spy = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive((e.target as HTMLElement).dataset.date ?? '');
+      },
+      { rootMargin: '-25% 0px -70% 0px' },
+    );
+    blocks.forEach((b) => spy.observe(b));
+
+    // 開いたとき、旅行中なら今日へ
+    const fab = document.querySelector<HTMLElement>('[data-today]');
+    if (todayBlocks[0]) {
+      if (!location.hash) setTimeout(() => todayBlocks[0].scrollIntoView({ block: 'start' }), 250);
+      const watcher = new IntersectionObserver(([e]) => fab?.classList.toggle('show', !e.isIntersecting));
+      watcher.observe(todayBlocks[0]);
+      fab?.addEventListener('click', () => todayBlocks[0].scrollIntoView({ block: 'start' }));
+    }
+
+    // 自由時間の表示切り替え（選択は端末に覚えておく）
+    const sw = document.querySelector<HTMLInputElement>('[data-free]');
+    if (sw) {
+      try {
+        sw.checked = localStorage.getItem('itinerary:free') !== '0';
+      } catch {
+        /* 保存できない環境では既定のまま */
+      }
+      const apply = () => document.documentElement.classList.toggle('hide-free', !sw.checked);
+      apply();
+      sw.addEventListener('change', () => {
+        apply();
+        try {
+          localStorage.setItem('itinerary:free', sw.checked ? '1' : '0');
+        } catch {
+          /* 無視 */
+        }
+      });
+    }
+
+    // 共有
+    const share = document.querySelector<HTMLButtonElement>('[data-share]');
+    share?.addEventListener('click', async () => {
+      const url = location.origin + location.pathname;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title, url });
+        } else {
+          await navigator.clipboard.writeText(url);
+          const label = share.querySelector('span');
+          if (label) {
+            label.textContent = 'リンクをコピーしました';
+            setTimeout(() => (label.textContent = 'この旅を共有'), 2200);
+          }
+        }
+      } catch {
+        /* 共有をキャンセルした場合など */
+      }
+    });
+  }
+</script>
