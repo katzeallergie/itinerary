@@ -1,0 +1,110 @@
+{
+ "cities": [
+  {
+   "id": "bangkok",
+   "roman": "Bangkok",
+   "name": "バンコク",
+   "color": "#B45309",
+   "dates": "8/8–9"
+  },
+  {
+   "id": "phuket",
+   "roman": "Phuket",
+   "name": "プーケット",
+   "color": "#0E7490",
+   "dates": "8/10–12"
+  }
+ ],
+ "days": [
+  {
+   "date": "2024-08-08",
+   "dow": "木",
+   "label": "DAY 1 · Bangkok",
+   "city": "bangkok",
+   "items": [
+    {
+     "title": "バンコクで過ごす",
+     "note": "詳細は記録なし",
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "date": "2024-08-09",
+   "dow": "金",
+   "label": "DAY 2 · Bangkok",
+   "city": "bangkok",
+   "items": [
+    {
+     "title": "バンコクで過ごす",
+     "note": "詳細は記録なし",
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "date": "2024-08-10",
+   "dow": "土",
+   "label": "DAY 3 · Phuket",
+   "city": "phuket",
+   "items": [
+    {
+     "title": "バンコク → プーケットへ移動",
+     "kind": "move",
+     "mode": "flight"
+    },
+    {
+     "title": "カロンビーチなど",
+     "kind": "sight"
+    }
+   ]
+  },
+  {
+   "date": "2024-08-11",
+   "dow": "日",
+   "label": "DAY 4 · Phuket",
+   "city": "phuket",
+   "items": [
+    {
+     "title": "ピピ島ツアー",
+     "note": "日帰り",
+     "kind": "sight"
+    }
+   ]
+  },
+  {
+   "date": "2024-08-12",
+   "dow": "月",
+   "label": "DAY 5 · Phuket",
+   "city": "phuket",
+   "items": [
+    {
+     "title": "タイガーキングダム",
+     "note": "トラを見た",
+     "kind": "sight"
+    },
+    {
+     "time": "夜",
+     "title": "夜に空港へ → 帰国便で出発",
+     "note": "8/13 に帰国",
+     "kind": "move",
+     "mode": "flight"
+    }
+   ]
+  },
+  {
+   "date": "2024-08-13",
+   "dow": "火",
+   "label": "DAY 6 · 帰国",
+   "city": null,
+   "items": [
+    {
+     "title": "帰国",
+     "kind": "move",
+     "mode": "flight"
+    }
+   ],
+   "placeId": "phuket"
+  }
+ ]
+}

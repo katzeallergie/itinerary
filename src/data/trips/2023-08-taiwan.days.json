@@ -1,0 +1,63 @@
+{
+ "cities": [
+  {
+   "id": "taipei",
+   "roman": "Taipei",
+   "name": "台北",
+   "color": "#6D5BD0",
+   "dates": "8/12–14"
+  }
+ ],
+ "days": [
+  {
+   "date": "2023-08-12",
+   "dow": "土",
+   "label": "DAY 1 · Taipei",
+   "city": "taipei",
+   "items": [
+    {
+     "title": "蓮の池のような場所",
+     "note": "名称は未確認",
+     "kind": "sight"
+    },
+    {
+     "title": "士林夜市",
+     "kind": "meal"
+    }
+   ]
+  },
+  {
+   "date": "2023-08-13",
+   "dow": "日",
+   "label": "DAY 2 · Taipei",
+   "city": "taipei",
+   "items": [
+    {
+     "title": "十分（ランタン上げの町）",
+     "kind": "sight"
+    },
+    {
+     "title": "九份",
+     "kind": "sight"
+    }
+   ]
+  },
+  {
+   "date": "2023-08-14",
+   "dow": "月",
+   "label": "DAY 3 · Taipei",
+   "city": "taipei",
+   "items": [
+    {
+     "title": "マンゴーなどを食べる",
+     "kind": "meal"
+    },
+    {
+     "title": "帰国",
+     "kind": "move",
+     "mode": "flight"
+    }
+   ]
+  }
+ ]
+}
