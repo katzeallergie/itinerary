@@ -20,6 +20,8 @@ export interface Stop {
   badge?: Badge;
   /** 次の地点までの所要時間 */
   gap?: string;
+  /** この地点の場所（時刻のタイムゾーンと天気に使う）。省略すると日の既定 */
+  placeId?: string;
 }
 export interface Item {
   kind: Kind;
@@ -31,6 +33,8 @@ export interface Item {
   maps?: MapLink[];
   stops?: Stop[];
   tbd?: boolean;
+  /** この予定の場所。省略すると日の既定（出発の朝は出発地、など） */
+  placeId?: string;
 }
 export interface Day {
   /** YYYY-MM-DD（現地の日付） */
@@ -39,6 +43,8 @@ export interface Day {
   label: string;
   /** City.id。出発日・帰国日は null */
   city: string | null;
+  /** 日の既定の場所。city が null の日（出発・帰国）で、国内でない場合に指定 */
+  placeId?: string;
   items: Item[];
 }
 export interface City {
@@ -50,6 +56,8 @@ export interface City {
   color: string;
   /** 見出しに出す期間の表記。省略すると日付から作る */
   dates?: string;
+  /** places.ts の地点（時刻・天気に使う） */
+  placeId?: string;
 }
 /** ヒーローの地図と行程リストに出す訪問地（訪問順） */
 export interface RoutePoint {
@@ -61,6 +69,12 @@ export interface RoutePoint {
   dates: string;
   /** 到着日。リストからこの日へジャンプする */
   date: string;
+  /** places.ts の地点 */
+  placeId?: string;
+  /** 国コード（ISO 3166-1 alpha-2）。世界地図の塗りと国数に使う */
+  countryCode?: string;
+  /** 到着する City.id。同じ日に複数の都市がある日の区間を取り違えないために使う */
+  cityId?: string;
 }
 export interface Theme {
   /** ヒーロー背景 */
@@ -89,6 +103,10 @@ export interface Trip {
   route: RoutePoint[];
   days: Day[];
   footer: string;
+  /** 出発地（city が null の日の既定）。省略時は tokyo */
+  homePlaceId?: string;
+  /** 旅の記録で日数を数え始める日。公式の日程の開始日（旅程には前日の出発便を含むことがある） */
+  recordStart?: string;
 }
 
 export interface Section {
@@ -157,16 +175,17 @@ export function projectRoute(route: RoutePoint[], w: number, h: number, pad: num
   const oy = (h - (maxY - minY) * s) / 2;
   const pts = raw.map((p) => ({ x: ox + (p.x - minX) * s, y: oy + (p.y - minY) * s }));
   const f = (n: number) => n.toFixed(1);
-  const d = pts
-    .map((p, i) => {
-      if (i === 0) return `M${f(p.x)} ${f(p.y)}`;
-      const p0 = pts[Math.max(i - 2, 0)];
-      const p1 = pts[i - 1];
-      const p3 = pts[Math.min(i + 1, pts.length - 1)];
-      return `C${f(p1.x + (p.x - p0.x) / 6)} ${f(p1.y + (p.y - p0.y) / 6)} ${f(p.x - (p3.x - p1.x) / 6)} ${f(p.y - (p3.y - p1.y) / 6)} ${f(p.x)} ${f(p.y)}`;
-    })
-    .join('');
-  return { pts, d };
+  // 各区間を、始点から始まる1本のベジェとして持つ（区間ごとに線を伸ばせるように）
+  const cubic = (i: number) => {
+    const p = pts[i];
+    const p0 = pts[Math.max(i - 2, 0)];
+    const p1 = pts[i - 1];
+    const p3 = pts[Math.min(i + 1, pts.length - 1)];
+    return `C${f(p1.x + (p.x - p0.x) / 6)} ${f(p1.y + (p.y - p0.y) / 6)} ${f(p.x - (p3.x - p1.x) / 6)} ${f(p.y - (p3.y - p1.y) / 6)} ${f(p.x)} ${f(p.y)}`;
+  };
+  const segs = pts.slice(1).map((_, k) => `M${f(pts[k].x)} ${f(pts[k].y)}${cubic(k + 1)}`);
+  const d = `M${f(pts[0].x)} ${f(pts[0].y)}` + pts.slice(1).map((_, k) => cubic(k + 1)).join('');
+  return { pts, d, segs };
 }
 
 export type Status = 'upcoming' | 'ongoing' | 'past';

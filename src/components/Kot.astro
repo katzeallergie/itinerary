@@ -1,0 +1,12 @@
+---
+// コット（猫）のスプライト。1セル256px・横1列。装飾なので読み上げず、タップも邪魔しない。
+interface Props {
+  s: 'idle' | 'jump' | 'peek' | 'run' | 'sleep' | 'walk';
+  /** 表示幅（56〜72px） */
+  size?: number;
+  class?: string;
+}
+const { s, size = 64, class: cls } = Astro.props;
+---
+
+<span class:list={['kot', cls]} data-s={s} style={`--ks-size:${size}px`} aria-hidden="true"><i></i></span>

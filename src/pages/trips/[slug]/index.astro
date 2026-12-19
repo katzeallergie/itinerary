@@ -1,0 +1,256 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import RouteMap from '../../../components/RouteMap.astro';
+import TripItem from '../../../components/TripItem.astro';
+import Kot from '../../../components/Kot.astro';
+import { trips } from '../../../data/trips';
+import { dayNum, md, monthNum, projectRoute, sectionsOf, type Day, type Trip } from '../../../lib/trip';
+import { blockIdsOf, itemAnchor } from '../../../lib/events';
+import { clientTrip } from '../../../lib/clientData';
+import { contours } from '../../../lib/contour';
+
+export function getStaticPaths() {
+  return trips.map((trip) => ({ params: { slug: trip.slug }, props: { trip } }));
+}
+const { trip } = Astro.props as { trip: Trip };
+
+const sections = sectionsOf(trip);
+const colorOf = (id: string | null) => trip.cities.find((c) => c.id === id)?.color;
+
+// 日付ナビ。同じ日が2ブロックある日（都市をまたぐ日）は1つにまとめる
+const chips: { date: string; dow: string; num: number; month: number; color?: string }[] = [];
+for (const d of trip.days) {
+  if (chips.some((c) => c.date === d.date)) continue;
+  chips.push({ date: d.date, dow: d.dow, num: dayNum(d.date), month: monthNum(d.date), color: colorOf(d.city) });
+}
+
+const blocks = blockIdsOf(trip);
+const blockOf = new Map<Day, string>(trip.days.map((d, i) => [d, blocks[i]]));
+const blockId = (d: Day) => blockOf.get(d)!;
+const data = clientTrip(trip);
+const rings = contours(trip.slug);
+const mini = projectRoute(trip.route, 112, 44, 6);
+const titleLines = trip.title.split('\n');
+const roman = (trip.route.map((p) => p.roman).filter((n, i, a) => a.indexOf(n) === i)).join(' · ');
+
+const range = (days: Day[]) => {
+  const a = days[0].date;
+  const b = days[days.length - 1].date;
+  return a === b ? md(a) : `${md(a)} – ${md(b)}`;
+};
+const hasFree = trip.days.some((d) => d.items.some((i) => i.kind === 'free'));
+const legend = [
+  ['--c-move', '移動'],
+  ['--c-sight', '観光'],
+  ['--c-meal', '食事'],
+  ['--c-stay', '宿'],
+  ['--c-ticket', 'チケット'],
+];
+const bodyStyle = `--deep:${trip.theme.deep};--glow:${trip.theme.glow};--accent:${trip.theme.accent}`;
+const title = `${trip.title.replace('\n', ' ')} | Itinerary`;
+---
+
+<Base
+  title={title}
+  description={trip.description}
+  themeColor={trip.theme.themeColor}
+  bodyClass="trip"
+  bodyStyle={bodyStyle}
+  image={`/og/${trip.slug}.png`}
+>
+  <script is:inline set:html={`(function(){try{var q=new URLSearchParams(location.search),d=new Date(),p=function(n){return String(n).padStart(2,'0')},t=q.get('today')||d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());document.documentElement.dataset.view=(t>='${trip.start}'&&t<='${trip.end}')?'today':'all'}catch(e){document.documentElement.dataset.view='all'}})()`} />
+  <div data-trip data-slug={trip.slug} data-start={trip.start} data-end={trip.end} data-title={trip.title.replace('\n', ' ')}>
+    <script type="application/json" id="trip-data" set:html={JSON.stringify(data)} />
+
+    <div class="topbar">
+      <div class="wrap topbar-in">
+        <a class="circle-btn" href="/" aria-label="旅の一覧へ"><Icon name="back" size={20} /></a>
+        <span class="tb-title">{trip.title.replace('\n', ' ')}</span>
+        <span class="status" data-status></span>
+        <button class="save-pill" type="button" data-save-pill aria-label="この旅を端末に保存" hidden>
+          <Icon name="download" size={15} /><span>保存</span>
+        </button>
+      </div>
+    </div>
+
+    <section class="now wrap" data-next aria-live="polite" aria-label="次の予定" hidden></section>
+
+    <header class="hero cover" data-cover>
+      <div class="cover-art" aria-hidden="true">
+        <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+          {rings.map((d, i) => <path d={d} style={`--i:${i}`} />)}
+        </svg>
+      </div>
+      <Kot s="peek" size={72} class="kot-peek" />
+      <div class="wrap">
+        <h1 class="ghost" aria-label={trip.title.replace('\n', ' ')}>
+          {titleLines.map((l, i) => (
+            <span class="ln" style={`--l:${i}`} aria-hidden="true"><span data-text={l}>{l}</span></span>
+          ))}
+        </h1>
+        <p class="hero-eyebrow">{trip.eyebrow}</p>
+        <p class="hero-dates">{trip.dateLabel}<span> · {trip.nights}泊</span></p>
+        <p class="hero-tag">{trip.tagline}</p>
+
+        <div class="route">
+          <ol class="route-list">
+            {
+              trip.route.map((p, i) => (
+                <li>
+                  <a href={`#d-${p.date}`}>
+                    <span class="route-n">{i + 1}</span>
+                    <span>
+                      <span class="route-name">{p.roman}</span>
+                      <span class="route-sub">
+                        {p.name} · {p.dates}
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+          <RouteMap route={trip.route} />
+        </div>
+      </div>
+    </header>
+
+    <div class="stick" data-stick>
+      <div class="routebar" data-routebar>
+        <button class="rb-map" type="button" data-open-map aria-label="ルートの全体図を開く">
+          <svg viewBox="0 0 112 44" aria-hidden="true">
+            {data.route.map((_, i) => i > 0 && <path class="rb-base" d={mini.segs[i - 1]} />)}
+            {data.route.map((_, i) => i > 0 && <path class="rb-seg" d={mini.segs[i - 1]} pathLength="1" data-seg={i - 1} />)}
+            {mini.pts.map((p, i) => <circle class="rb-pt" cx={p.x} cy={p.y} r="2.2" data-pt={i} />)}
+            <circle class="rb-today" r="4.6" data-rb-today cx="-10" cy="-10" />
+            <circle class="rb-head" r="3.4" data-rb-head cx={mini.pts[0].x} cy={mini.pts[0].y} />
+          </svg>
+        </button>
+        <div class="rb-text">
+          <b data-rb-city>{trip.route[0].roman}</b>
+          <small data-rb-sub>{trip.route[0].name} · 1/{trip.route.length}</small>
+        </div>
+        <div class="rb-cat" data-rb-cat><Kot s="idle" size={56} /></div>
+      </div>
+      <div class="daybar">
+        <nav class="chips" aria-label="日付" data-chips>
+          {
+            chips.map((c, i) => (
+              <>
+                {(i === 0 || chips[i - 1].month !== c.month) && <span class="mon">{c.month}月</span>}
+                <a class="chip" href={`#d-${c.date}`} data-date={c.date} style={c.color ? `--c:${c.color}` : undefined}>
+                  <small>{c.dow}</small>
+                  <b>{c.num}</b>
+                </a>
+              </>
+            ))
+          }
+        </nav>
+      </div>
+    </div>
+
+    <main class="wrap">
+      <div class="tools">
+        <div class="legend" aria-label="色の見方">
+          {
+            legend.map(([v, label]) => (
+              <span style={`--k:var(${v})`}>
+                <i class="dot" />
+                {label}
+              </span>
+            ))
+          }
+        </div>
+        {
+          hasFree && (
+            <label class="switch">
+              <span>自由時間を表示</span>
+              <input type="checkbox" data-free checked />
+            </label>
+          )
+        }
+      </div>
+      <div class="pastbar" data-pastbar hidden>
+        <button class="act" type="button" data-past>過ぎた日を表示</button>
+      </div>
+    </main>
+
+    {
+      sections.map((sec) => (
+        <section class="sec" id={`sec-${sec.key}`} style={sec.city ? `--c:${sec.city.color}` : undefined}>
+          <div class="wrap">
+            <header class="sec-head">
+              <h2 class="sec-roman">{sec.city ? sec.city.roman : sec.type === 'depart' ? 'Departure' : 'Return'}</h2>
+              <p class="sec-sub">
+                <b>{sec.city ? sec.city.name : sec.type === 'depart' ? '出発' : '帰国'}</b>
+                <span>{sec.city?.dates ?? range(sec.days)}</span>
+              </p>
+            </header>
+            {sec.days.map((day) => (
+              <article class="day" id={blockId(day)} data-date={day.date}>
+                <header class="day-head">
+                  <div class="dnum">{dayNum(day.date)}</div>
+                  <div class="dmeta">
+                    <small>
+                      {monthNum(day.date)}月{dayNum(day.date)}日 {day.dow}曜日
+                    </small>
+                    {day.label && <h3>{day.label}</h3>}
+                  </div>
+                  <span class="today-pill">今日</span>
+                </header>
+                <div class="day-wx" data-wx-day={blockId(day)} hidden></div>
+                <ol class="items">
+                  {day.items.map((item, ii) => (
+                    <TripItem item={item} anchor={itemAnchor(blockId(day), ii)} />
+                  ))}
+                </ol>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+
+    <footer class="wrap">
+      <div class="foot">
+        <div class="foot-cat"><Kot s="sleep" size={72} /></div>
+        <div class="foot-actions">
+          <button class="btn" data-share type="button"><Icon name="share" size={17} /><span>この旅を共有</span></button>
+          <a class="btn ghost" href="/">一覧へ</a>
+        </div>
+        <div class="offline" data-offline hidden>
+          <button class="btn ghost" type="button" data-save><Icon name="download" size={17} /><span>この旅を端末に保存</span></button>
+          <p class="offline-note" data-save-note>
+            保存すると、この旅の画面・文字・地図の図が圏外でも開けます。外部の地図やリンク先、天気の取得は保存されません。
+          </p>
+        </div>
+        <p class="wx-credit">
+          天気: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo</a>
+          （<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）。気温は四捨五入、降水確率は日ごとの最大値、予報は変わります。
+        </p>
+        <p>{trip.footer}</p>
+      </div>
+    </footer>
+
+    <button class="fab" data-today type="button"><Icon name="locate" size={18} />今日へ</button>
+
+    <dialog class="mapdlg" data-mapdlg aria-label="ルートの全体図">
+      <div class="mapdlg-in">
+        <button class="circle-btn mapdlg-x" type="button" data-close-map aria-label="閉じる">×</button>
+        <p class="mapdlg-t">{roman}</p>
+        <RouteMap route={trip.route} />
+        <ol class="mapdlg-list">
+          {trip.route.map((p, i) => (
+            <li><a href={`#d-${p.date}`} data-close-map><b>{i + 1}</b> {p.name}<small>{p.dates}</small></a></li>
+          ))}
+        </ol>
+      </div>
+    </dialog>
+  </div>
+</Base>
+
+<script>
+  import { initDetail } from '../../../scripts/detail';
+  initDetail();
+</script>

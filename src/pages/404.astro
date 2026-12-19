@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Kot from '../components/Kot.astro';
 ---
 
 <Base title="ページが見つかりません | Itinerary" description="ページが見つかりません">
@@ -9,5 +10,6 @@ import Base from '../layouts/Base.astro';
       <p>このページは見つかりませんでした。URLを確認するか、一覧から開いてください。</p>
     </header>
     <p style="padding: 24px 0"><a class="btn" href="/">旅の一覧へ</a></p>
+    <Kot s="peek" size={72} />
   </main>
 </Base>

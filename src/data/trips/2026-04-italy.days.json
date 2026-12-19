@@ -61,18 +61,21 @@
          "url": "https://maps.google.com/?q=Narita+International+Airport"
         }
        ],
-       "gap": "6h05m"
+       "gap": "6h05m",
+       "placeId": "narita"
       },
       {
        "time": "4/27 0:20",
        "title": "アブダビ 着",
        "note": "EY801 / 乗継 1h55m",
-       "gap": "5h30m"
+       "gap": "5h30m",
+       "placeId": "abudhabi"
       },
       {
        "time": "4/27 7:45",
        "title": "ミラノ(MXP)",
-       "note": "EY81"
+       "note": "EY81",
+       "placeId": "milano"
       }
      ]
     }
@@ -91,7 +94,8 @@
        "time": "7:45頃",
        "title": "ミラノ(MXP) 着",
        "note": "前セクションのフライト続き",
-       "gap": "50m"
+       "gap": "50m",
+       "placeId": "milano"
       },
       {
        "time": "8:45頃",
@@ -102,7 +106,8 @@
          "label": "ミラノ中央駅",
          "url": "https://maps.google.com/?q=Milano+Centrale+Station"
         }
-       ]
+       ],
+       "placeId": "milano"
       }
      ]
     },
@@ -234,7 +239,8 @@
          "url": "https://maps.google.com/?q=Milano+Centrale+Station"
         }
        ],
-       "gap": "3h15m"
+       "gap": "3h15m",
+       "placeId": "milano"
       },
       {
        "time": "14:30",
@@ -244,7 +250,8 @@
          "label": "ローマ・テルミニ",
          "url": "https://maps.google.com/?q=Roma+Termini+Station"
         }
-       ]
+       ],
+       "placeId": "roma"
       }
      ]
     },
@@ -445,7 +452,8 @@
          "url": "https://maps.google.com/?q=Roma+Termini+Station"
         }
        ],
-       "gap": "1h35m"
+       "gap": "1h35m",
+       "placeId": "roma"
       },
       {
        "time": "14:31",
@@ -455,7 +463,8 @@
          "label": "フィレンツェSMN",
          "url": "https://maps.google.com/?q=Firenze+Santa+Maria+Novella+Station"
         }
-       ]
+       ],
+       "placeId": "firenze"
       }
      ]
     }
@@ -638,7 +647,8 @@
          "label": "フィレンツェ空港",
          "url": "https://maps.google.com/?q=Florence+Airport+Amerigo+Vespucci"
         }
-       ]
+       ],
+       "placeId": "firenze"
       }
      ]
     },
@@ -705,7 +715,8 @@
          "label": "フィレンツェ空港",
          "url": "https://maps.google.com/?q=Florence+Airport+Amerigo+Vespucci"
         }
-       ]
+       ],
+       "placeId": "firenze"
       }
      ]
     },
@@ -727,7 +738,8 @@
          "url": "https://maps.google.com/?q=Firenze+Santa+Maria+Novella+Station"
         }
        ],
-       "gap": "2h15m"
+       "gap": "2h15m",
+       "placeId": "firenze"
       },
       {
        "time": "18:35",
@@ -737,7 +749,8 @@
          "label": "ヴェネツィアSL駅",
          "url": "https://maps.google.com/?q=Venezia+Santa+Lucia+Station"
         }
-       ]
+       ],
+       "placeId": "venezia"
       }
      ]
     },
@@ -934,7 +947,8 @@
          "url": "https://maps.google.com/?q=Venezia+Santa+Lucia+Station"
         }
        ],
-       "gap": "2h30m"
+       "gap": "2h30m",
+       "placeId": "venezia"
       },
       {
        "time": "16:25",
@@ -944,7 +958,8 @@
          "label": "ミラノ中央駅",
          "url": "https://maps.google.com/?q=Milano+Centrale+Station"
         }
-       ]
+       ],
+       "placeId": "milano"
       }
      ]
     }
@@ -1055,7 +1070,8 @@
          "url": "https://maps.google.com/?q=Milano+Centrale+Station"
         }
        ],
-       "gap": "約40m"
+       "gap": "約40m",
+       "placeId": "milano"
       },
       {
        "time": "7:45頃",
@@ -1065,7 +1081,8 @@
          "label": "Como S. Giovanni",
          "url": "https://maps.google.com/?q=Como+San+Giovanni+Station"
         }
-       ]
+       ],
+       "placeId": "como"
       }
      ]
     },
@@ -1081,7 +1098,8 @@
          "label": "レンノ",
          "url": "https://maps.google.com/?q=Lenno+Lake+Como"
         }
-       ]
+       ],
+       "placeId": "como"
       }
      ]
     },
@@ -1108,7 +1126,8 @@
        "time": "11:15頃",
        "title": "フェリーでベラジオへ",
        "note": "レンノ港発。ダイヤで接続を確認",
-       "gap": "約30〜40m"
+       "gap": "約30〜40m",
+       "placeId": "como"
       },
       {
        "time": "11:55頃",
@@ -1118,7 +1137,8 @@
          "label": "ベラジオ",
          "url": "https://maps.google.com/?q=Bellagio+Lake+Como"
         }
-       ]
+       ],
+       "placeId": "como"
       }
      ]
     },
@@ -1163,7 +1183,8 @@
       {
        "time": "16:10頃",
        "title": "フェリーでヴァレンナへ",
-       "gap": "20m"
+       "gap": "20m",
+       "placeId": "como"
       },
       {
        "time": "16:30頃",
@@ -1173,7 +1194,8 @@
          "label": "ヴァレンナ",
          "url": "https://maps.google.com/?q=Varenna+Lake+Como"
         }
-       ]
+       ],
+       "placeId": "como"
       }
      ]
     },
@@ -1205,7 +1227,8 @@
          "label": "サロンノ駅",
          "url": "https://maps.google.com/?q=Saronno+train+station+Italy"
         }
-       ]
+       ],
+       "placeId": "como"
       }
      ]
     },
@@ -1260,7 +1283,8 @@
          "url": "https://maps.google.com/?q=Saronno+train+station+Italy"
         }
        ],
-       "gap": "約25〜35m"
+       "gap": "約25〜35m",
+       "placeId": "milano"
       },
       {
        "time": "9:35〜9:45頃",
@@ -1271,7 +1295,8 @@
          "label": "MXP空港",
          "url": "https://maps.google.com/?q=Milan+Malpensa+Airport"
         }
-       ]
+       ],
+       "placeId": "milano"
       }
      ]
     },
@@ -1281,13 +1306,15 @@
       {
        "time": "11:40",
        "title": "ミラノ(MXP)",
-       "gap": "8h"
+       "gap": "8h",
+       "placeId": "milano"
       },
       {
        "time": "19:40",
        "title": "アブダビ 着",
        "note": "EY82 / 乗継 1h45m",
-       "gap": "9h10m"
+       "gap": "9h10m",
+       "placeId": "abudhabi"
       },
       {
        "time": "5/9 12:35",
@@ -1298,7 +1325,8 @@
          "label": "成田国際空港",
          "url": "https://maps.google.com/?q=Narita+International+Airport"
         }
-       ]
+       ],
+       "placeId": "narita"
       }
      ]
     }

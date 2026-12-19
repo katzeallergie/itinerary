@@ -24,7 +24,7 @@
   --c-free: #76828c;
 
   --font-body: var(--font-sans), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', sans-serif;
-  --font-disp: var(--font-serif), 'Hiragino Mincho ProN', 'Noto Serif JP', serif;
+  --font-disp: var(--font-display), var(--font-sans), 'Hiragino Sans', sans-serif;
 
   --sat: env(safe-area-inset-top, 0px);
   --sab: env(safe-area-inset-bottom, 0px);

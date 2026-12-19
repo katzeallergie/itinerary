@@ -59,3 +59,19 @@ npm run deploy     # ビルドして Cloudflare に反映
 
 各ページに OGP を設定済みです。旅ごとの共有カード画像は `src/pages/og/[slug].png.ts` が、旅の名前・日付・ルートから自動で作ります。
 個人の旅程なので、検索エンジンには載らないようにしています（`noindex`、`robots.txt`）。URL を知っている人は誰でも見られます。
+
+## 旅先で開く・天気・地図・保存（仕組み）
+
+- **次の予定**: `src/lib/events.ts` が旅程から「時刻の決まった予定」を作り、`nextState()` が現在時刻（UTCミリ秒）から直前・次を返します。トップと詳細は同じ関数・同じデータ（`/trips/<slug>/events.json`）を使います。
+  - 確認用: `?today=2026-12-21&time=14:30`（その日の旅程がある場所の現地時刻として読む）。`?view=all` で全旅程表示。
+  - 未定・時刻なし・自由記述は予定に入らず、一覧にそのまま残ります。
+- **場所とタイムゾーン**: `src/data/places.ts` に地点（緯度経度・IANA TZ・国）。日の既定は `Day.city` → `City.placeId`。移動日の途中は `Item.placeId` / `Stop.placeId` で上書き（出発の朝は出発地など）。国際線の停車点は地点ごとのTZで解釈します。
+- **天気**（Open-Meteo, 個人・非商用）: `src/lib/weather.ts`。今日〜16日間だけ、画面に近づいた日の都市だけを取得し、端末に3時間キャッシュ。圏外・429・タイムアウトは保存値（取得日時つき）か「取得できません」。出典は画面内に表示。商用化する場合は契約を再確認してください。
+- **世界地図**: Natural Earth（パブリックドメイン）を `scripts/make-world.mjs` で軽量化した `src/data/world.json`。作り直し: `npm run world -- <ne_50m_admin_0_countries.geojson> 0.6`。ルート地点には `placeId` / `countryCode` / `cityId` を付けます。
+- **旅の記録**: `src/lib/geo.ts`。終了した旅だけを集計（日数は `recordStart ?? start` から `end` の両日含む、距離は旅ごとに隣接地点の球面距離）。
+- **オフライン保存**: Service Worker が唯一のオフライン機構。「この旅を端末に保存」は `trip-<slug>-<時刻>` のキャッシュに、ページ・CSS・JS・フォント・画像・`events.json`・トップを保存し、成功後に旧セットを消します。外部の地図・予約サイト・天気の取得は保存対象外です。
+- **コット**: `public/kot/*.png`（1セル256px・横1列）を `Kot.astro` がCSSでコマ送りします。
+
+## テスト
+
+`npm test`（vitest）: 時刻変換（夏時間）、次予定、旅の記録、天気の取得・キャッシュ・WMOコード。

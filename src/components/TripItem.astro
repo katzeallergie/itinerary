@@ -4,8 +4,10 @@ import { splitNote, splitTime, startMinutes, type Item } from '../lib/trip';
 
 interface Props {
   item: Item;
+  /** 項目のアンカーID（d-YYYY-MM-DD-iN）。移動の発着は末尾に -sN を足す */
+  anchor: string;
 }
-const { item } = Astro.props;
+const { item, anchor } = Astro.props;
 
 const MODE_ICON = { rail: 'train', bus: 'bus', flight: 'plane', other: 'route' } as const;
 const KIND_ICON = { sight: 'pin', meal: 'meal', stay: 'bed', ticket: 'ticket', free: 'clock', move: 'route' } as const;
@@ -27,6 +29,7 @@ const noteParts = item.note ? splitNote(item.note) : [];
 ---
 
 <li
+  id={anchor}
   class:list={['it', `k-${item.kind}`, { tbd: item.tbd, legged: !!item.stops }]}
   data-start={start ?? undefined}
 >
@@ -39,9 +42,9 @@ const noteParts = item.note ? splitNote(item.note) : [];
     {
       item.stops ? (
         <ol class="legs">
-          {item.stops.map((s) => (
+          {item.stops.map((s, si) => (
             <>
-              <li class="leg">
+              <li class="leg" id={`${anchor}-s${si}`}>
                 <span class="leg-time">{s.time}</span>
                 <div>
                   <p class="it-title">

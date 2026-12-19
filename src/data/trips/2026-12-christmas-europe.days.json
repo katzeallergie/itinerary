@@ -92,7 +92,8 @@
      "badge": {
       "label": "予約済",
       "tone": "ok"
-     }
+     },
+     "placeId": "wien"
     },
     {
      "time": "12:00頃",
@@ -165,7 +166,8 @@
      "badge": {
       "label": "予約済",
       "tone": "ok"
-     }
+     },
+     "placeId": "praha"
     },
     {
      "time": "15:00頃",
@@ -208,7 +210,8 @@
      "badge": {
       "label": "予約済",
       "tone": "ok"
-     }
+     },
+     "placeId": "dresden"
     },
     {
      "time": "10:45頃",
@@ -293,7 +296,8 @@
      "badge": {
       "label": "予約済",
       "tone": "ok"
-     }
+     },
+     "placeId": "berlin"
     },
     {
      "time": "20:37着〜",
@@ -362,7 +366,8 @@
      "title": "ミュンヘン中央駅発 → フュッセン駅",
      "note": "約2時間／9:40頃着。12/26は祝日（日曜ダイヤの可能性）・本数が少ないので要確認 ※時刻は仮",
      "kind": "move",
-     "mode": "rail"
+     "mode": "rail",
+     "placeId": "munchen"
     },
     {
      "time": "09:50頃",
@@ -408,7 +413,8 @@
      "title": "ミュンヘン中央駅発 → ザルツブルク中央駅",
      "note": "約1.5〜2時間／19:00〜19:30着 ※時刻は仮・要確認",
      "kind": "move",
-     "mode": "rail"
+     "mode": "rail",
+     "placeId": "munchen"
     },
     {
      "time": "—",
@@ -463,7 +469,8 @@
      "title": "ザルツブルク中央駅発 → アットナング＝プッフハイム乗換 → ハルシュタット駅 → 船で村へ",
      "note": "約2.5時間／15:00〜16:00着。冬は船・乗継ぎ本数が少ないので要確認 ※時刻は仮",
      "kind": "move",
-     "mode": "rail"
+     "mode": "rail",
+     "placeId": "salzburg"
     },
     {
      "time": "夕刻〜夜",
@@ -499,7 +506,8 @@
      "badge": {
       "label": "予約済",
       "tone": "ok"
-     }
+     },
+     "placeId": "hallstatt"
     },
     {
      "time": "夕方",
@@ -540,7 +548,8 @@
      "note": "羽田へ",
      "kind": "stay"
     }
-   ]
+   ],
+   "placeId": "wien"
   }
  ]
 }

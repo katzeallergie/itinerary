@@ -16,13 +16,13 @@ export default defineConfig({
       fallbacks: ['sans-serif'],
     },
     {
-      name: 'Instrument Serif',
-      cssVariable: '--font-serif',
+      name: 'Inter Tight',
+      cssVariable: '--font-display',
       provider: fontProviders.google(),
-      weights: [400],
-      styles: ['normal', 'italic'],
+      weights: [500, 600, 700],
+      styles: ['normal'],
       subsets: ['latin'],
-      fallbacks: ['serif'],
+      fallbacks: ['sans-serif'],
     },
   ],
 });

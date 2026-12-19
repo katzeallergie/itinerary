@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/companion.css';
 import { Font } from 'astro:assets';
 
 interface Props {
@@ -52,7 +53,7 @@ const ogImage = new URL(image, Astro.site);
     <meta name="format-detection" content="telephone=no" />
 
     <Font cssVariable="--font-sans" preload />
-    <Font cssVariable="--font-serif" preload />
+    <Font cssVariable="--font-display" preload />
   </head>
   <body class={bodyClass} style={bodyStyle}>
     <slot />
