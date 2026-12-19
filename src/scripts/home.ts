@@ -107,7 +107,14 @@ function initMap(today: string): void {
   type View = { cx: number; cy: number; w: number };
   let cur: View = { cx: home.x + home.w / 2, cy: home.y + home.h / 2, w: home.w };
   let raf = 0;
-  const ratio = () => (svg.clientWidth ? svg.clientHeight / svg.clientWidth : 1 / 1.15);
+  // 毎フレーム clientWidth を読むとレイアウトが走ってカクつくので、サイズは変わったときだけ測る
+  let mw = svg.clientWidth;
+  let mh = svg.clientHeight;
+  const measure = () => {
+    mw = svg.clientWidth;
+    mh = svg.clientHeight;
+  };
+  const ratio = () => (mw ? mh / mw : 1 / 1.15);
   const fromBox = (b: Box): View => ({ cx: b.x + b.w / 2, cy: b.y + b.h / 2, w: Math.max(b.w, b.h / ratio()) });
   const clampView = (v: View): View => ({
     w: Math.min(Math.max(v.w, MIN_W), W * 1.1),
@@ -115,18 +122,52 @@ function initMap(today: string): void {
     cy: Math.min(Math.max(v.cy, 0), worldBox.h),
   });
 
+  const dots = $$<SVGCircleElement>('.pin-dot', svg);
+  const hits = $$<SVGCircleElement>('.pin-hit', svg);
+  let lastW = 0;
   const apply = (v0: View) => {
     const v = clampView(v0);
     const h = v.w * ratio();
     svg.setAttribute('viewBox', `${(v.cx - v.w / 2).toFixed(2)} ${(v.cy - h / 2).toFixed(2)} ${v.w.toFixed(2)} ${h.toFixed(2)}`);
-    // 画面上の大きさが一定になるよう、点の大きさを縮尺に合わせる
-    const u = v.w / (svg.clientWidth || 360);
-    $$<SVGCircleElement>('.pin-dot', svg).forEach((c) => c.setAttribute('r', String(5 * u)));
-    $$<SVGCircleElement>('.pin-hit', svg).forEach((c) => c.setAttribute('r', String(16 * u)));
+    // 画面上の大きさが一定になるよう、点の大きさを縮尺に合わせる（幅が変わったときだけ）
+    if (Math.abs(v.w - lastW) > 1e-6) {
+      const u = v.w / (mw || 360);
+      dots.forEach((c) => c.setAttribute('r', String(5 * u)));
+      hits.forEach((c) => c.setAttribute('r', String(16 * u)));
+      lastW = v.w;
+    }
     cur = v;
   };
+  // 指のイベントは描画より多く来るので、1フレームに1回だけ反映する（pending が「最新の目標」）
+  let pending: View | null = null;
+  let qraf = 0;
+  const base = (): View => pending ?? cur;
+  const queue = (v: View) => {
+    pending = clampView(v);
+    if (qraf) return;
+    qraf = requestAnimationFrame(() => {
+      qraf = 0;
+      if (pending) {
+        const v1 = pending;
+        pending = null;
+        apply(v1);
+      }
+    });
+  };
+  const flush = () => {
+    cancelAnimationFrame(qraf);
+    qraf = 0;
+    if (pending) {
+      const v1 = pending;
+      pending = null;
+      apply(v1);
+    }
+  };
+  // 動かしている間は線の描き方を軽くして、止まったら元に戻す
+  const setMoving = (on: boolean) => svg.classList.toggle('moving', on);
   const go = (to: View) => {
     cancelAnimationFrame(raf);
+    flush();
     pop.hidden = true;
     if (reduced()) return apply(to);
     const from = cur;
@@ -140,23 +181,29 @@ function initMap(today: string): void {
     raf = requestAnimationFrame(step);
   };
   apply(cur);
-  addEventListener('resize', () => apply(cur));
+  addEventListener('resize', () => {
+    measure();
+    apply(cur);
+  });
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      measure();
+      apply(cur);
+    }).observe(svg);
+  }
 
-  /** 画面上の点（px）が指す地図上の座標 */
-  const toWorld = (px: number, py: number) => {
-    const r = svg.getBoundingClientRect();
-    const u = cur.w / r.width;
-    return { x: cur.cx + (px - r.left - r.width / 2) * u, y: cur.cy + (py - r.top - r.height / 2) * u };
-  };
   /** 指の位置の地図上の点を動かさずに、幅を変える（ピンチ・ホイール・ダブルタップ） */
   const zoomAt = (px: number, py: number, factor: number, animate = false) => {
-    const before = toWorld(px, py);
-    const w = Math.min(Math.max(cur.w / factor, MIN_W), W * 1.1);
+    const b0 = base();
+    const r0 = svg.getBoundingClientRect();
+    const k0 = b0.w / r0.width;
+    const before = { x: b0.cx + (px - r0.left - r0.width / 2) * k0, y: b0.cy + (py - r0.top - r0.height / 2) * k0 };
+    const w = Math.min(Math.max(b0.w / factor, MIN_W), W * 1.1);
     const r = svg.getBoundingClientRect();
     const u = w / r.width;
     const next = { w, cx: before.x - (px - r.left - r.width / 2) * u, cy: before.y - (py - r.top - r.height / 2) * u };
     if (animate) go(next);
-    else apply(next);
+    else queue(next);
   };
   const center = () => {
     const r = svg.getBoundingClientRect();
@@ -171,7 +218,10 @@ function initMap(today: string): void {
     if (bar) bar.hidden = !on;
     pop.hidden = true;
     const keep = cur;
-    requestAnimationFrame(() => apply(on ? keep : fromBox(home)));
+    requestAnimationFrame(() => {
+      measure();
+      apply(on ? keep : fromBox(home));
+    });
   };
   $('[data-mapfull]')?.addEventListener('click', () => setFull(true));
   $('[data-mapclose]')?.addEventListener('click', () => setFull(false));
@@ -188,22 +238,62 @@ function initMap(today: string): void {
   const ptrs = new Map<number, { x: number; y: number }>();
   let moved = 0;
   let lastTap = 0;
+  // 慣性: 離した瞬間の速さ（px/ms）を直近の動きから求め、指数的に減速させる
+  let vx = 0;
+  let vy = 0;
+  let lastT = 0;
+  let settle = 0;
+  const stopInertia = () => {
+    cancelAnimationFrame(raf);
+    clearTimeout(settle);
+  };
+  const glide = () => {
+    if (reduced() || Math.hypot(vx, vy) < 0.05) return setMoving(false);
+    let t0 = performance.now();
+    const step = (t: number) => {
+      const dt = Math.min(t - t0, 40);
+      t0 = t;
+      const f = Math.exp(-dt / 325);
+      vx *= f;
+      vy *= f;
+      const b = base();
+      const u = b.w / (mw || 360);
+      apply({ ...b, cx: b.cx - vx * dt * u, cy: b.cy - vy * dt * u });
+      if (Math.hypot(vx, vy) > 0.02 && cur.cx > 0 && cur.cx < W && cur.cy > 0 && cur.cy < worldBox.h) raf = requestAnimationFrame(step);
+      else setMoving(false);
+    };
+    raf = requestAnimationFrame(step);
+  };
   svg.addEventListener('pointerdown', (e) => {
     if (!map.classList.contains('full')) return;
     ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (ptrs.size === 1) moved = 0;
-    cancelAnimationFrame(raf);
+    if (ptrs.size === 1) {
+      moved = 0;
+      vx = vy = 0;
+      lastT = e.timeStamp;
+    }
+    stopInertia();
+    flush();
   });
   svg.addEventListener('pointermove', (e) => {
     const p = ptrs.get(e.pointerId);
     if (!p) return;
     const nx = { x: e.clientX, y: e.clientY };
     if (ptrs.size === 1) {
-      const u = cur.w / svg.clientWidth;
-      moved += Math.abs(nx.x - p.x) + Math.abs(nx.y - p.y);
+      const b = base();
+      const u = b.w / (mw || 360);
+      const dx = nx.x - p.x;
+      const dy = nx.y - p.y;
+      moved += Math.abs(dx) + Math.abs(dy);
       if (moved > 6) {
         pop.hidden = true;
-        apply({ ...cur, cx: cur.cx - (nx.x - p.x) * u, cy: cur.cy - (nx.y - p.y) * u });
+        setMoving(true);
+        queue({ ...b, cx: b.cx - dx * u, cy: b.cy - dy * u });
+        const dt = Math.max(e.timeStamp - lastT, 1);
+        lastT = e.timeStamp;
+        // 直近の速さに寄せる（ガタつきを均す）
+        vx = vx * 0.6 + (dx / dt) * 0.4;
+        vy = vy * 0.6 + (dy / dt) * 0.4;
       }
     } else if (ptrs.size === 2) {
       const other = [...ptrs.entries()].find(([id]) => id !== e.pointerId)![1];
@@ -211,24 +301,45 @@ function initMap(today: string): void {
       const d1 = Math.hypot(nx.x - other.x, nx.y - other.y) || 1;
       moved += 10;
       pop.hidden = true;
+      setMoving(true);
+      vx = vy = 0;
       zoomAt((nx.x + other.x) / 2, (nx.y + other.y) / 2, d1 / d0);
     }
     ptrs.set(e.pointerId, nx);
   });
-  svg.addEventListener('pointerup', (e) => {
+  const release = (e: PointerEvent) => {
+    const wasPan = ptrs.size === 1 && moved > 6;
     ptrs.delete(e.pointerId);
+    if (wasPan) {
+      // 止めてから離したときは滑らせない
+      if (e.timeStamp - lastT > 80) vx = vy = 0;
+      flush();
+      glide();
+    } else if (!ptrs.size) {
+      settle = window.setTimeout(() => setMoving(false), 120);
+    }
+  };
+  svg.addEventListener('pointerup', (e) => {
+    release(e);
     if (!ptrs.size && moved < 6 && map.classList.contains('full') && !(e.target as Element).closest('[data-pin]')) {
       const now = performance.now();
       if (now - lastTap < 320) zoomAt(e.clientX, e.clientY, 2, true);
       lastTap = now;
     }
   });
-  svg.addEventListener('pointercancel', (e) => ptrs.delete(e.pointerId));
+  svg.addEventListener('pointercancel', (e) => {
+    ptrs.delete(e.pointerId);
+    setMoving(false);
+  });
   svg.addEventListener(
     'wheel',
     (e) => {
       if (!map.classList.contains('full')) return;
       e.preventDefault();
+      setMoving(true);
+      stopInertia();
+      clearTimeout(settle);
+      settle = window.setTimeout(() => setMoving(false), 150);
       zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * 0.0022));
     },
     { passive: false },
