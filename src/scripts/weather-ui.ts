@@ -133,7 +133,8 @@ export function initDayWeather(ct: ClientTrip): void {
       for (const e of entries) {
         if (!e.isIntersecting) continue;
         io.unobserve(e.target);
-        void fill(e.target as HTMLElement);
+        const box = (e.target as HTMLElement).querySelector<HTMLElement>('[data-wx-day]');
+        if (box) void fill(box);
       }
     },
     { rootMargin: '500px 0px' },
@@ -176,7 +177,8 @@ export function initDayWeather(ct: ClientTrip): void {
       /* 天気の失敗で旅程の表示は止めない */
     }
   };
-  slots.forEach((s) => io.observe(s));
+  // 表示前（hidden）の枠は交差しないので、親の日のブロックを見張る
+  slots.forEach((s) => io.observe(s.closest('.day') ?? s));
   // 圏外から戻ったとき、取得できていない日をもう一度だけ試す
   window.addEventListener('online', () => {
     slots.filter((s) => s.hidden || s.querySelector('.wx-wait')).forEach((s) => void fill(s));

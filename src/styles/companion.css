@@ -282,7 +282,7 @@ html[data-view='today'] .hero { display: none; }
 @keyframes flash { 0%, 30% { background: color-mix(in srgb, var(--lime) 55%, transparent); } 100% { background: transparent; } }
 
 /* ---------- 天気（日の見出しの下） ---------- */
-.day-wx { margin: -2px 0 10px; }
+.day-wx { margin: 10px 0 12px; }
 .day-wx[hidden] { display: none; }
 .wx-sum {
   display: flex;
