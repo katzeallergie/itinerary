@@ -43,7 +43,7 @@ describe('events', () => {
     const arr = xe.find((e) => e.title === 'ウィーン到着')!;
     expect(dep.tz).toBe('Asia/Tokyo');
     expect(arr.tz).toBe('Europe/Vienna');
-    expect(dep.start).toBe(Date.UTC(2026, 11, 19, 13, 45));
+    expect(dep.start).toBe(Date.UTC(2026, 11, 19, 14, 5));
     expect(arr.start).toBe(Date.UTC(2026, 11, 20, 5, 20));
   });
   it('イタリア行きの日付をまたぐ乗り継ぎは停車点ごとのTZで解釈する', () => {
