@@ -434,3 +434,20 @@ body.home {
 .rec-empty { margin-top: 12px; color: var(--mute); font-size: 14px; }
 .rec-note { margin-top: 10px; font-size: 11.5px; line-height: 1.7; color: var(--mute); }
 .home-foot { display: flex; justify-content: center; margin-top: 18px; }
+
+/* 地図の拡大・移動（全画面のときだけ指で動かせる。ページのスクロールと競合させない） */
+.wmap { -webkit-user-select: none; user-select: none; }
+.wmap .wsvg { touch-action: pan-y; cursor: zoom-in; }
+.mapctl { position: absolute; right: 10px; top: 10px; display: grid; gap: 6px; z-index: 4; }
+.mapctl button { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 20px; font-weight: 700; box-shadow: 0 4px 14px -8px rgb(0 0 0 / 0.4); }
+.mapfull { position: absolute; left: 10px; bottom: 10px; z-index: 4; min-height: 40px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 700; box-shadow: 0 4px 14px -8px rgb(0 0 0 / 0.4); }
+.wmap.full { position: fixed; inset: 0; z-index: 100; border-radius: 0; border: 0; max-width: none; }
+.wmap.full .wsvg { width: 100%; height: 100%; max-height: none; aspect-ratio: auto; touch-action: none; cursor: grab; }
+.wmap.full .mapfull { display: none; }
+.wmap.full .mapctl { top: calc(var(--sat) + 76px); right: 12px; }
+.mapbar { position: absolute; inset: 0 0 auto 0; z-index: 5; display: flex; align-items: center; gap: 10px; padding: calc(var(--sat) + 10px) 12px 10px; pointer-events: none; flex-wrap: wrap; }
+.mapbar[hidden] { display: none; }
+.mapbar > * { pointer-events: auto; }
+.mapclose { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 24px; line-height: 1; }
+.maphint { pointer-events: none !important; width: 100%; font-size: 12px; color: var(--mute); text-shadow: 0 0 6px var(--paper), 0 0 6px var(--paper); }
+html.map-full, html.map-full body { overflow: hidden; }

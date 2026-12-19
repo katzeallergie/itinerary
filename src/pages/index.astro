@@ -108,6 +108,16 @@ const covers = trips.map((t) => ({ t, rings: contours(t.slug, 400, 300, 9) }));
           }
         </svg>
         <div class="pop" data-pop hidden role="dialog" aria-label="地点の詳細"></div>
+        <div class="mapctl">
+          <button type="button" data-zin aria-label="拡大">＋</button>
+          <button type="button" data-zout aria-label="縮小">－</button>
+        </div>
+        <button class="mapfull" type="button" data-mapfull>拡大して操作</button>
+        <div class="mapbar" data-mapbar hidden>
+          <button class="mapclose" type="button" data-mapclose aria-label="地図を閉じる">×</button>
+          <button class="chipbtn" type="button" data-world-all>世界全体</button>
+          <p class="maphint">ドラッグで移動・2本指かダブルタップで拡大</p>
+        </div>
       </div>
       <div class="legend-map" aria-label="凡例">
         <span><i class="lg-line solid"></i>終わった旅</span>
