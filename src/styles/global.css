@@ -551,6 +551,7 @@ button {
   line-height: 1.5;
 }
 .it-note {
+  white-space: pre-line;
   margin-top: 3px;
   font-size: 14px;
   line-height: 1.75;

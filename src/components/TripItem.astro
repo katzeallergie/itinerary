@@ -19,6 +19,8 @@ function guessMode(stops: NonNullable<Item['stops']>) {
   if (/駅|Termini|Centrale/i.test(text)) return 'rail';
   return 'other';
 }
+// 地図以外のリンク（予約ページなど）はチケットのアイコンにする
+const linkIcon = (url: string) => (/maps\.google|google\.com\/maps/.test(url) ? 'pin' : 'ticket');
 const mode = item.mode ?? (item.stops ? guessMode(item.stops) : 'other');
 const icon = item.kind === 'move' ? MODE_ICON[mode] : KIND_ICON[item.kind];
 
@@ -56,7 +58,7 @@ const noteParts = item.note ? splitNote(item.note) : [];
                     <div class="maps">
                       {s.maps.map((m) => (
                         <a class="map" href={m.url} target="_blank" rel="noopener">
-                          <Icon name="pin" size={13} />
+                          <Icon name={linkIcon(m.url)} size={13} />
                           {m.label}
                         </a>
                       ))}
@@ -84,7 +86,7 @@ const noteParts = item.note ? splitNote(item.note) : [];
             <div class="maps">
               {item.maps.map((m) => (
                 <a class="map" href={m.url} target="_blank" rel="noopener">
-                  <Icon name="pin" size={13} />
+                  <Icon name={linkIcon(m.url)} size={13} />
                   {m.label}
                 </a>
               ))}

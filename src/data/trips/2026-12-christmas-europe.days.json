@@ -290,57 +290,113 @@
      "placeId": "dresden"
     },
     {
-     "time": "10:45頃",
+     "time": "10:45",
      "title": "ホテルに荷物を預ける",
-     "note": "ベルリン中央駅周辺。10:28着の早着なので荷物だけ預けて出発",
-     "kind": "stay"
+     "kind": "stay",
+     "note": "今日のテーマ：ベルリンの壁とユダヤの歴史、クリスマスマーケット\n現地名：Motel One Berlin-Hauptbahnhof（Invalidenstraße 54）\n中央駅の向かい側。10:28着の早着なので荷物だけ預けて出発。チェックインは夜（20:30ごろ）に行う。荷物預かりは現地で確認 ※要確認\n次へ：トラム M10 で S+U Hauptbahnhof → Gedenkstätte Berliner Mauer（約10分・4駅：Invalidenpark、U Naturkundemuseum、S Nordbahnhof）。12/13 にダイヤ改正があるため、停留所と時刻は BVG アプリで確認 ※要確認。徒歩なら約25分",
+     "maps": [
+      {
+       "label": "Motel One Berlin-Hauptbahnhof",
+       "url": "https://maps.google.com/?q=Motel+One+Berlin-Hauptbahnhof+Invalidenstra%C3%9Fe+54"
+      }
+     ]
     },
     {
-     "time": "11:15",
-     "title": "ベルリンの壁 記念公園（Bernauer Straße）",
-     "note": "屋外は無料・8:00〜22:00。資料館と展望台は10:00〜18:00。壁の跡が残るエリア。所要約1時間 ※要確認",
-     "kind": "sight"
+     "time": "11:20〜12:20",
+     "title": "ベルリンの壁記念館",
+     "kind": "sight",
+     "note": "現地名：Gedenkstätte Berliner Mauer（Bernauer Straße 111）\n見どころ：1961年から東西ベルリンを分けた壁の跡が、通りに沿って残る場所。当時の国境設備、監視塔、資料センターの展望塔から、壁と「死の帯」の広さを見渡せる。住民が窓から西側へ逃れようとした通りでもある\n滞在：約60分。イーストサイドギャラリーは翌日の予定\n料金：無料。予約：不要\n時間：屋外は毎日8:00〜22:00、資料センターと展望塔は火〜日10:00〜18:00 ※要確認\n次へ：徒歩約3分で S Nordbahnhof → S1/S2/S25/S26 で Friedrichstraße（2駅・約4分）→ U6 Alt-Mariendorf 方面で Mehringdamm（5駅・約10分）。計約35分",
+     "maps": [
+      {
+       "label": "ベルリンの壁記念館",
+       "url": "https://maps.google.com/?q=Gedenkst%C3%A4tte+Berliner+Mauer+Bernauer+Stra%C3%9Fe+111+Berlin"
+      }
+     ]
     },
     {
-     "time": "12:45",
-     "title": "昼食",
-     "note": "壁の記念公園周辺、またはホテルに戻る途中で",
-     "kind": "meal"
+     "time": "12:30〜13:45",
+     "title": "昼食・移動",
+     "kind": "meal",
+     "note": "候補：ベルリン名物のカリーヴルスト（Currywurst）／ドネルケバブ（Döner Kebab）／ビール\nメーリングダム駅（U6・U7）周辺に軽食の店が多い。例：Curry 36（営業時間・混雑は要確認）。行列の店は避けて30〜40分で済ませる ※要確認\n次へ：U6 Mehringdamm → Hallesches Tor（1駅・約2分）→ 徒歩約8分でユダヤ博物館（Lindenstraße）。メーリングダムから徒歩なら約15分",
+     "maps": [
+      {
+       "label": "メーリングダム駅周辺",
+       "url": "https://maps.google.com/?q=U+Mehringdamm+Berlin"
+      }
+     ]
     },
     {
-     "time": "14:45",
-     "title": "ホテルにチェックイン（15:00〜）して小休憩",
-     "note": "中央駅の近くなので、壁の記念公園から10〜15分ほどで戻れる ※所要時間は要確認",
-     "kind": "stay"
+     "time": "13:45",
+     "title": "ユダヤ博物館に到着・入場準備",
+     "kind": "sight",
+     "note": "入口で手荷物検査あり。コートや大きな荷物はクロークで預ける（要確認）\n14:00の入場に間に合うよう、少し余裕を持って到着する",
+     "maps": [
+      {
+       "label": "ユダヤ博物館",
+       "url": "https://maps.google.com/?q=J%C3%BCdisches+Museum+Berlin+Lindenstra%C3%9Fe+9-14"
+      }
+     ]
     },
     {
-     "time": "16:00",
+     "time": "14:00〜16:30",
      "title": "ユダヤ博物館",
-     "note": "10:00〜18:00（最終入場17:00）。常設展は無料・時間枠チケット推奨・入口で手荷物検査。所要約1.5〜2時間 ※要確認",
-     "kind": "sight"
+     "kind": "sight",
+     "badge": {
+      "label": "未予約",
+      "tone": "warn"
+     },
+     "note": "現地名：Jüdisches Museum Berlin（Lindenstraße 9–14）\n見どころ：リベスキンド設計の建築そのもの（ジグザグの形）。ホロコーストの塔、亡命の庭、「Fallen Leaves」（メナシェ・カディシュマン作、床一面の鉄製の顔）。2000年以上にわたるドイツのユダヤ人の歴史をたどる\n滞在：約2時間30分\n料金：常設展は無料（特別展は有料）\n予約：推奨。現時点では未予約。予約ページから時間枠を取れる\n時間：火〜日10:00〜18:00、最終入場17:00 ※要確認\n次へ：徒歩約10〜12分でチェックポイント・チャーリー（Lindenstraße → Friedrichstraße）。U6 Hallesches Tor → Kochstraße（1駅）でも可",
+     "maps": [
+      {
+       "label": "ユダヤ博物館",
+       "url": "https://maps.google.com/?q=J%C3%BCdisches+Museum+Berlin+Lindenstra%C3%9Fe+9-14"
+      },
+      {
+       "label": "予約ページ（公式）",
+       "url": "https://tickets.jmberlin.de/en/tickets/?museum_id=1&exhibition_id=11"
+      }
+     ]
     },
     {
-     "time": "17:45",
-     "title": "チェックポイント・チャーリーを軽く見る",
-     "note": "博物館から徒歩約10分",
-     "kind": "sight"
+     "time": "16:50〜17:05",
+     "title": "チェックポイント・チャーリー",
+     "kind": "sight",
+     "note": "現地名：Checkpoint Charlie（Friedrichstraße / Zimmerstraße）\n見どころ：冷戦期、東西ベルリンの国境検問所があった場所。1961年には米ソの戦車がここでにらみ合った。外観のみ見る\n滞在：約15分\n料金：無料。予約：不要\n次へ：徒歩約12分でジャンダルメンマルクト（Friedrichstraße を北へ）。または U6 Kochstraße → Stadtmitte（1駅・約2分）から徒歩約4分",
+     "maps": [
+      {
+       "label": "チェックポイント・チャーリー",
+       "url": "https://maps.google.com/?q=Checkpoint+Charlie+Berlin"
+      }
+     ]
     },
     {
-     "time": "18:30〜",
-     "title": "ジャンダルメンマルクトのクリスマスマーケット＆夕食",
-     "note": "〜12/31開催・入場有料（数ユーロ）の情報あり ※要確認",
-     "kind": "meal"
+     "time": "17:30〜20:00",
+     "title": "クリスマスマーケット（ジャンダルメンマルクト）",
+     "kind": "meal",
+     "note": "現地名：WeihnachtsZauber Gendarmenmarkt\n見どころ：ドイツ大聖堂・フランス大聖堂・コンツェルトハウスに囲まれた広場に立つ、おしゃれなマーケット\n滞在：約2時間30分。夕食、ビール、オーナメントや工芸品探し。Wildbratwurst（ジビエソーセージ）があれば食べたい\n営業：11:00〜22:00（12/31まで） ※要確認\n料金：入場2€/人（平日11〜14時は無料だが、この時間は有料）。予約：不要\n次へ：ホテルへ。U6 Stadtmitte → Friedrichstraße（2駅）→ S3/S5/S7/S9 で Hauptbahnhof（1駅）。計約25分。任意：ウンター・デン・リンデンを歩いてブランデンブルク門の夜景を見てから U55 で Hauptbahnhof（徒歩約15分＋約5分）",
+     "maps": [
+      {
+       "label": "ジャンダルメンマルクト",
+       "url": "https://maps.google.com/?q=WeihnachtsZauber+Gendarmenmarkt+Berlin"
+      }
+     ]
     },
     {
-     "time": "夜",
-     "title": "ウンター・デン・リンデンを歩いてブランデンブルク門を見ながらホテルへ",
-     "note": "ライトアップされた夜の門。ジャンダルメンマルクトから徒歩約15分",
-     "kind": "sight"
+     "time": "20:30",
+     "title": "ホテルにチェックイン",
+     "kind": "stay",
+     "note": "Motel One Berlin-Hauptbahnhof（Invalidenstraße 54）。朝に預けた荷物を受け取る",
+     "maps": [
+      {
+       "label": "Motel One Berlin-Hauptbahnhof",
+       "url": "https://maps.google.com/?q=Motel+One+Berlin-Hauptbahnhof+Invalidenstra%C3%9Fe+54"
+      }
+     ]
     },
     {
      "time": "—",
      "title": "ベルリン泊",
-     "note": "ベルリン中央駅周辺",
+     "note": "Motel One Berlin-Hauptbahnhof（ベルリン中央駅周辺）",
      "kind": "stay"
     }
    ]
