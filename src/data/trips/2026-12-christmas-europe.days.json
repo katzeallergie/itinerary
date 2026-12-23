@@ -293,11 +293,11 @@
      "time": "10:45",
      "title": "ホテルに荷物を預ける",
      "kind": "stay",
-     "note": "今日のテーマ：ベルリンの壁とユダヤの歴史、クリスマスマーケット\n現地名：Motel One Berlin-Hauptbahnhof（Invalidenstraße 54）\n中央駅の向かい側。10:28着の早着なので荷物だけ預けて出発。チェックインは夜（20:30ごろ）に行う。荷物預かりは現地で確認 ※要確認\n次へ：トラム M10 で S+U Hauptbahnhof → Gedenkstätte Berliner Mauer（約10分・4駅：Invalidenpark、U Naturkundemuseum、S Nordbahnhof）。12/13 にダイヤ改正があるため、停留所と時刻は BVG アプリで確認 ※要確認。徒歩なら約25分",
+     "note": "今日のテーマ：ベルリンの壁とユダヤの歴史、クリスマスマーケット\n現地名：Motel One Berlin-Hauptbahnhof\nベルリン中央駅の近く。10:28着の早着なので荷物だけ預けて出発。チェックインは夜（20:30ごろ）に行う。荷物預かりは現地で確認 ※要確認\n次へ：トラム M10 で S+U Hauptbahnhof → Gedenkstätte Berliner Mauer（約10分・4駅：Invalidenpark、U Naturkundemuseum、S Nordbahnhof）。12/13 にダイヤ改正があるため、停留所と時刻は BVG アプリで確認 ※要確認。徒歩なら約25分",
      "maps": [
       {
        "label": "Motel One Berlin-Hauptbahnhof",
-       "url": "https://maps.google.com/?q=Motel+One+Berlin-Hauptbahnhof+Invalidenstra%C3%9Fe+54"
+       "url": "https://maps.google.com/?q=Motel+One+Berlin-Hauptbahnhof"
       }
      ]
     },
@@ -385,11 +385,11 @@
      "time": "20:30",
      "title": "ホテルにチェックイン",
      "kind": "stay",
-     "note": "Motel One Berlin-Hauptbahnhof（Invalidenstraße 54）。朝に預けた荷物を受け取る",
+     "note": "Motel One Berlin-Hauptbahnhof。朝に預けた荷物を受け取る",
      "maps": [
       {
        "label": "Motel One Berlin-Hauptbahnhof",
-       "url": "https://maps.google.com/?q=Motel+One+Berlin-Hauptbahnhof+Invalidenstra%C3%9Fe+54"
+       "url": "https://maps.google.com/?q=Motel+One+Berlin-Hauptbahnhof"
       }
      ]
     },
