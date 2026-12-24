@@ -454,3 +454,111 @@ html.map-full, html.map-full body { overflow: hidden; }
 
 /* 地図を動かしている間は、アンチエイリアスを切って描画を軽くする（止まれば元に戻る） */
 .wsvg.moving .land, .wsvg.moving .seen, .wsvg.moving .rt-line { shape-rendering: optimizeSpeed; }
+
+/* ---------- 行動プラン（12/26 など、プランのある日だけ）---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.b-info { background: color-mix(in srgb, var(--c-move) 14%, transparent); color: var(--c-move); }
+.it.plan-off { display: none; }
+.day[data-plan-sel] .plan-tag { display: none; }
+.plan-tag { display: inline-block; margin-bottom: 4px; padding: 0 9px; border-radius: 99px; background: var(--ink); color: var(--paper); font-size: 11.5px; font-weight: 700; line-height: 1.7; }
+.it[data-plan] { --pi: 0; }
+.it.plan-in { animation: planIn 0.5s cubic-bezier(0.2, 0.85, 0.25, 1) both; animation-delay: calc(var(--pi) * 55ms); }
+@keyframes planIn { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: none; } }
+
+.planbox {
+  position: relative;
+  margin-top: 16px;
+  padding: 16px 14px 14px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.plan-t { font: 700 17px/1.4 var(--font-sans); }
+.plan-s { margin-top: 2px; font-size: 13px; line-height: 1.6; color: var(--mute); }
+.plan-n { margin-top: 10px; font-size: 12.5px; line-height: 1.7; color: var(--mute); }
+
+/* コットが、選んだ側へ走る（早め）／歩く（ゆったり） */
+.plankot { position: relative; height: 40px; margin-top: 6px; }
+.plankot .kot {
+  position: absolute;
+  bottom: -3px;
+  left: calc(100% / var(--n) * (var(--i) + 0.5) - var(--ks-size) / 2);
+  transform: scaleX(var(--flip, 1));
+  transition: left var(--t, 0.6s) cubic-bezier(0.3, 0.85, 0.3, 1);
+}
+
+/* スイッチ：親指で押しやすい高さ。選んだ側に、つまみがすべる */
+.pseg {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n, 2), 1fr);
+  gap: 3px;
+  margin-top: 0;
+  padding: 3px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  isolation: isolate;
+}
+.pseg[hidden] { display: none; }
+.pseg::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px - (var(--n, 2) - 1) * 3px) / var(--n, 2));
+  border-radius: 13px;
+  background: var(--ink);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
+  transform: translateX(calc(var(--i, 0) * (100% + 3px)));
+  transition: transform 0.38s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+.pseg button {
+  min-height: 52px;
+  display: grid;
+  place-items: center;
+  padding: 0 6px;
+  border-radius: 13px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--mute);
+  transition: color 0.25s, transform 0.12s;
+  -webkit-tap-highlight-color: transparent;
+}
+.pseg button[aria-pressed='true'] { color: var(--paper); }
+.pseg button:active { transform: scale(0.96); }
+.it .pseg { margin-top: 12px; }
+
+/* 時刻の比較カード */
+.cmp {
+  margin-top: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  font-size: 14px;
+}
+.cmp-h, .cmp-r { display: grid; grid-template-columns: 1.2fr 1fr 1fr; align-items: center; }
+.cmp-h { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.cmp-h > * { padding: 9px 8px; font-size: 12.5px; font-weight: 700; text-align: center; color: var(--mute); }
+.cmp-h button { min-height: 44px; transition: color 0.25s, background-color 0.3s; }
+.cmp-r { border-top: 1px solid var(--line); }
+.cmp-l { padding: 9px 10px; color: var(--mute); font-size: 13px; }
+.cmp-r b { padding: 9px 8px; text-align: center; font: 700 16px var(--font-disp); font-variant-numeric: tabular-nums; color: var(--mute); transition: background-color 0.3s, color 0.3s; }
+.cmp[data-sel='a'] [data-p='a'], .cmp[data-sel='b'] [data-p='b'], .cmp[data-sel='c'] [data-p='c'] { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--ink); }
+.cmp[data-sel='a'] .cmp-h [data-plan='a'], .cmp[data-sel='b'] .cmp-h [data-plan='b'], .cmp[data-sel='c'] .cmp-h [data-plan='c'] { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--ink); }
+.cmp.bump [data-p] { animation: none; }
+.cmp.bump[data-sel='a'] [data-p='a'], .cmp.bump[data-sel='b'] [data-p='b'] { animation: cmpPop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+.cmp.bump [data-p]:nth-of-type(n) { animation-delay: 0ms; }
+@keyframes cmpPop { 0% { transform: scale(0.82); } 100% { transform: scale(1); } }
+
+/* 次の予定パネルの中のスイッチ・プラン名 */
+.now-plan { margin-top: 12px; }
+.now-plan > span { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 700; color: var(--mute); }
+.now-plan .pseg button { min-height: 48px; }
+.plan-chip { margin-left: 8px; padding: 0 8px; border-radius: 99px; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--ink); font-size: 11.5px; font-weight: 700; letter-spacing: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .it.plan-in, .cmp.bump [data-p] { animation: none; }
+  .pseg::before, .plankot .kot, .pseg button { transition: none; }
+}

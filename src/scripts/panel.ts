@@ -1,6 +1,7 @@
 // 「次の予定」パネル。トップと詳細の冒頭で同じ関数を使う。
 import type { ClientTrip } from '../lib/clientData';
-import type { NextState, TripEvent } from '../lib/events';
+import type { NextState, PlanDef, TripEvent } from '../lib/events';
+import { planSegHTML } from './plans';
 import { dowOf, esc, md, remain, svg } from './util';
 
 export interface PanelOpts {
@@ -8,6 +9,8 @@ export interface PanelOpts {
   mode: 'detail' | 'home';
   view?: 'today' | 'all';
   slug: string;
+  /** 今日がプランのある日のとき、その日のプランと選択（切り替えは詳細ページだけ） */
+  plan?: { def: PlanDef; sel: string };
 }
 
 const evHref = (slug: string, e: TripEvent, mode: PanelOpts['mode']) => (mode === 'home' ? `/trips/${slug}/#${e.id}` : `#${e.id}`);
@@ -29,11 +32,13 @@ export function panelHTML(ct: ClientTrip, s: NextState, nowMs: number, o: PanelO
     const cur = s.current
       ? `<p class="now-cur"><em>${s.currentKind === 'ongoing' ? 'いま' : '直前'}</em><span>${esc(s.current.label)} ${esc(clip(s.current.title, 34))}</span></p>`
       : '';
+    const planLabel = n.plan && o.plan ? o.plan.def.opts.find((x) => x.id === n.plan)?.l : '';
+    const planChip = planLabel ? `<span class="plan-chip">${esc(planLabel)}</span>` : '';
     const route = n.maps[0]
       ? `<a class="act primary" href="${esc(n.maps[0].url)}" target="_blank" rel="noopener">${svg('nav', 17)}経路を開く</a>`
       : '';
     main = `${cur}
-      <p class="now-k">${tag}</p>
+      <p class="now-k">${tag}${planChip}</p>
       <div class="now-big"><time>${esc(n.label)}</time>${n.approx ? '<small>頃</small>' : ''}${due}</div>
       <h2 class="now-title">${esc(n.title)}${n.to ? `<small>→ ${esc(n.to)}</small>` : ''}</h2>
       <div class="now-wx" data-now-wx></div>
@@ -46,7 +51,11 @@ export function panelHTML(ct: ClientTrip, s: NextState, nowMs: number, o: PanelO
     o.mode === 'detail'
       ? `<div class="seg" role="group" aria-label="表示"><button type="button" data-view="today" aria-pressed="${o.view === 'today'}" ${canToday ? '' : 'disabled'}>今日</button><button type="button" data-view="all" aria-pressed="${o.view === 'all'}">全旅程</button></div>`
       : `<div class="seg" role="group" aria-label="表示"><a href="/trips/${o.slug}/" class="on">今日</a><a href="/trips/${o.slug}/?view=all">全旅程</a></div>`;
-  return `${meta(before)}${main}${seg}`;
+  const planRow =
+    o.mode === 'detail' && o.plan && s.phase === 'during' && s.today === o.plan.def.d
+      ? `<div class="now-plan"><span>${md(o.plan.def.d)} のプラン</span>${planSegHTML(o.plan.def, o.plan.sel)}</div>`
+      : '';
+  return `${meta(before)}${main}${planRow}${seg}`;
 }
 
 const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n)}…` : s);

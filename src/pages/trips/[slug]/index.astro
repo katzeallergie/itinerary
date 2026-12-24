@@ -4,6 +4,7 @@ import Icon from '../../../components/Icon.astro';
 import RouteMap from '../../../components/RouteMap.astro';
 import TripItem from '../../../components/TripItem.astro';
 import Kot from '../../../components/Kot.astro';
+import PlanSwitch from '../../../components/PlanSwitch.astro';
 import { trips } from '../../../data/trips';
 import { dayNum, md, monthNum, projectRoute, sectionsOf, type Day, type Trip } from '../../../lib/trip';
 import { blockIdsOf, itemAnchor } from '../../../lib/events';
@@ -49,6 +50,9 @@ const legend = [
 ];
 const bodyStyle = `--deep:${trip.theme.deep};--glow:${trip.theme.glow};--accent:${trip.theme.accent}`;
 const title = `${trip.title.replace('\n', ' ')} | Itinerary`;
+// 1日に複数プランのある日があるときだけ、保存済みの選択を描画前に反映する小さなスクリプトを置く
+const hasPlans = trip.days.some((d) => d.plans);
+const planBoot = `(function(){try{var q=new URLSearchParams(location.search).get('plan'),s={};try{s=JSON.parse(localStorage.getItem('itinerary:plan:'+${JSON.stringify(trip.slug)})||'{}')||{}}catch(e){}document.querySelectorAll('.day[data-plan-day]').forEach(function(d){var v=q||s[d.dataset.date];if(!d.querySelector('.it[data-plan="'+v+'"]'))v=d.dataset.planDef;d.dataset.planSel=v;d.querySelectorAll('.it[data-plan]').forEach(function(i){i.classList.toggle('plan-off',i.dataset.plan!==v)});d.querySelectorAll('[data-pseg]').forEach(function(g){g.hidden=false;[].slice.call(g.querySelectorAll('button')).forEach(function(b,k){var on=b.dataset.plan===v;b.setAttribute('aria-pressed',on);if(on)g.style.setProperty('--i',k)})});d.querySelectorAll('[data-cmp]').forEach(function(c){c.dataset.sel=v;c.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.plan===v)})});d.querySelectorAll('[data-plankot]').forEach(function(k){var o=[].slice.call(d.querySelectorAll('[data-pseg] button')).findIndex(function(b){return b.dataset.plan===v});k.style.setProperty('--i',Math.max(0,o))})})}catch(e){}})()`;
 ---
 
 <Base
@@ -188,7 +192,7 @@ const title = `${trip.title.replace('\n', ' ')} | Itinerary`;
               </p>
             </header>
             {sec.days.map((day) => (
-              <article class="day" id={blockId(day)} data-date={day.date}>
+              <article class="day" id={blockId(day)} data-date={day.date} data-plan-day={day.plans ? '' : undefined} data-plan-def={day.plans?.default}>
                 <header class="day-head">
                   <div class="dnum">{dayNum(day.date)}</div>
                   <div class="dmeta">
@@ -199,10 +203,47 @@ const title = `${trip.title.replace('\n', ' ')} | Itinerary`;
                   </div>
                   <span class="today-pill">今日</span>
                 </header>
+                {
+                  day.plans && (
+                    <section class="planbox" aria-label="この日の行動プラン">
+                      <p class="plan-t">この日は2つのプランから選べます</p>
+                      <p class="plan-s">11:30までは共通です。朝のうちから、両方の時刻を見比べられます。</p>
+                      <div class="plankot" data-plankot data-block={blockId(day)} style={`--n:${day.plans.options.length};--i:0`}>
+                        <Kot s="idle" size={52} class="on" />
+                      </div>
+                      <PlanSwitch block={blockId(day)} options={day.plans.options} selected={day.plans.default} />
+                      {
+                        day.plans.compare && (
+                          <div class="cmp" data-cmp data-block={blockId(day)} data-sel={day.plans.default}>
+                            <div class="cmp-h">
+                              <span />
+                              {day.plans.options.map((o) => (
+                                <button type="button" data-plan-set data-block={blockId(day)} data-plan={o.id} aria-pressed={o.id === day.plans!.default}>{o.label}</button>
+                              ))}
+                            </div>
+                            {day.plans.compare.map((r) => (
+                              <div class="cmp-r">
+                                <span class="cmp-l">{r.label}</span>
+                                {day.plans!.options.map((o) => <b data-p={o.id}>{r.values[o.id]}</b>)}
+                              </div>
+                            ))}
+                          </div>
+                        )
+                      }
+                      {day.plans.note && <p class="plan-n">{day.plans.note}</p>}
+                      <p class="sr-only" aria-live="polite" data-plan-live></p>
+                    </section>
+                  )
+                }
                 <div class="day-wx" data-wx-day={blockId(day)} hidden></div>
                 <ol class="items">
                   {day.items.map((item, ii) => (
-                    <TripItem item={item} anchor={itemAnchor(blockId(day), ii)} />
+                    <TripItem
+                      item={item}
+                      anchor={itemAnchor(blockId(day), ii)}
+                      plan={item.plan && day.plans ? { id: item.plan, label: day.plans.options.find((o) => o.id === item.plan)?.label ?? '' } : undefined}
+                      choose={item.choose && day.plans ? { block: blockId(day), options: day.plans.options, selected: day.plans.default } : undefined}
+                    />
                   ))}
                 </ol>
               </article>
@@ -211,6 +252,8 @@ const title = `${trip.title.replace('\n', ' ')} | Itinerary`;
         </section>
       ))
     }
+
+    {hasPlans && <script is:inline set:html={planBoot} />}
 
     <footer class="wrap">
       <div class="foot">

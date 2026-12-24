@@ -1,10 +1,11 @@
 // 旅の詳細ページ。次の予定・今日の印・日付ナビ・天気・保存・演出をまとめて起動する。
 import type { ClientTrip } from '../lib/clientData';
 import { fromClient, overrideNowClient } from '../lib/clientEvents';
-import { nextState, type NextState, type TripEvent } from '../lib/events';
+import { activeEvents, nextState, type NextState, type TripEvent } from '../lib/events';
 import { localParts } from '../lib/time';
 import { eventWeather, initDayWeather } from './weather-ui';
 import { panelHTML } from './panel';
+import { currentChoice, paintPlans, planOf, saveChoice } from './plans';
 import { initScrolly } from './scrolly';
 import { removeSaved, saveTrip, savedInfo, SaveError, type Saved } from './offline';
 import { $, $$, reduced, stamp } from './util';
@@ -14,8 +15,12 @@ export function initDetail(): void {
   const dataEl = $('#trip-data');
   if (!root || !dataEl) return;
   const ct = JSON.parse(dataEl.textContent ?? '{}') as ClientTrip;
-  const events: TripEvent[] = ct.events.map(fromClient);
+  const allEvents: TripEvent[] = ct.events.map(fromClient);
   const params = new URLSearchParams(location.search);
+  // 選ばれていないプランの予定は、次の予定・カウントダウン・進行中の判定に入れない
+  const planOverride = params.get('plan');
+  let choice = currentChoice(ct, planOverride);
+  let events: TripEvent[] = activeEvents(allEvents, choice);
   const fixedToday = params.get('today');
   const fixedTime = params.get('time');
   const real = () => Date.now();
@@ -63,12 +68,13 @@ export function initDetail(): void {
   let shownNext = '';
   const render = () => {
     state = nextState(trip, events, nowMs());
-    const key = `${state.next?.id}|${state.minutes}|${state.current?.id}|${state.currentKind}|${state.phase}|${view}`;
+    const key = `${state.next?.id}|${state.minutes}|${state.current?.id}|${state.currentKind}|${state.phase}|${view}|${Object.values(choice).join('')}`;
     if (key === shownNext) return;
     const idChanged = shownNext.split('|')[0] !== String(state.next?.id);
     shownNext = key;
     panel.hidden = false;
-    panel.innerHTML = panelHTML(ct, state, nowMs(), { mode: 'detail', view, slug: ct.slug });
+    const pd = ct.plans?.find((p) => p.d === state.today);
+    panel.innerHTML = panelHTML(ct, state, nowMs(), { mode: 'detail', view, slug: ct.slug, plan: pd ? { def: pd, sel: choice[pd.b] } : undefined });
     const nw = $('[data-now-wx]', panel);
     if (nw && state.next) {
       const e = ct.events.find((x) => x.id === state.next!.id);
@@ -147,6 +153,40 @@ export function initDetail(): void {
       }
     }
   });
+  // ---- 行動プランの切り替え（12/26 など、プランのある日だけ） ----
+  const setPlan = (block: string, id: string, persist = true) => {
+    const def = planOf(ct, block);
+    if (!def || choice[block] === id || !def.opts.some((o) => o.id === id)) return;
+    const prev = choice[block];
+    choice = { ...choice, [block]: id };
+    if (persist) saveChoice(ct.slug, def.d, id);
+    events = activeEvents(allEvents, choice);
+    paintPlans(ct, choice, { b: block, prev });
+    shownNext = '';
+    render();
+    markNow();
+  };
+  document.addEventListener('click', (ev) => {
+    const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-plan-set]');
+    if (b && !b.disabled) setPlan(b.dataset.block ?? '', b.dataset.plan ?? '');
+  });
+  // 別のタブや、戻ってきたときにも、保存された選択に合わせる
+  const syncPlans = () => {
+    if (planOverride) return;
+    const next = currentChoice(ct);
+    if (Object.keys(next).some((k) => next[k] !== choice[k])) {
+      choice = next;
+      events = activeEvents(allEvents, choice);
+      paintPlans(ct, choice);
+      shownNext = '';
+      render();
+      markNow();
+    }
+  };
+  addEventListener('storage', syncPlans);
+  addEventListener('pageshow', syncPlans);
+  paintPlans(ct, choice);
+
   // 畳んである日へのリンク（日付ナビ・表紙の路線リスト・地図）は、開いてから移動する
   const reveal = (id: string) => {
     const t = document.getElementById(id);

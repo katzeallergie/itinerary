@@ -26,6 +26,8 @@ const list: Place[] = [
   { id: 'dresden', roman: 'Dresden', name: 'ドレスデン', lat: 51.05, lon: 13.74, tz: 'Europe/Berlin', country: 'DE' },
   { id: 'berlin', roman: 'Berlin', name: 'ベルリン', lat: 52.52, lon: 13.4, tz: 'Europe/Berlin', country: 'DE' },
   { id: 'munchen', roman: 'München', name: 'ミュンヘン', lat: 48.14, lon: 11.58, tz: 'Europe/Berlin', country: 'DE' },
+  { id: 'fussen', roman: 'Füssen', name: 'フュッセン', lat: 47.57, lon: 10.7, tz: 'Europe/Berlin', country: 'DE' },
+  { id: 'neuschwanstein', roman: 'Neuschwanstein', name: 'ノイシュヴァンシュタイン城', lat: 47.56, lon: 10.75, tz: 'Europe/Berlin', country: 'DE' },
   { id: 'salzburg', roman: 'Salzburg', name: 'ザルツブルク', lat: 47.8, lon: 13.04, tz: 'Europe/Vienna', country: 'AT' },
   { id: 'hallstatt', roman: 'Hallstatt', name: 'ハルシュタット', lat: 47.56, lon: 13.65, tz: 'Europe/Vienna', country: 'AT' },
   { id: 'milano', roman: 'Milano', name: 'ミラノ', lat: 45.46, lon: 9.19, tz: 'Europe/Rome', country: 'IT' },

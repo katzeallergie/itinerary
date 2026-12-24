@@ -433,6 +433,7 @@ button {
   gap: 14px;
 }
 .dnum {
+  flex: none;
   font-family: var(--font-disp);
   font-size: 64px;
   line-height: 0.82;
@@ -454,6 +455,8 @@ button {
   font-weight: 700;
 }
 .today-pill {
+  flex: none;
+  white-space: nowrap;
   display: none;
   margin-left: auto;
   align-self: flex-start;

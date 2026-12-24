@@ -17,6 +17,7 @@ export const fromClient = (e: ClientEvent): TripEvent => ({
   kind: e.k as TripEvent['kind'],
   maps: e.mu ? [{ label: e.ml ?? '', url: e.mu }] : [],
   approx: e.ap ? true : undefined,
+  plan: e.pl,
 });
 
 /** ?today=YYYY-MM-DD&time=HH:MM を絶対時刻にする（その日の旅程の場所の現地時刻として読む） */

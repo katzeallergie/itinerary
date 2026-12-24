@@ -500,32 +500,166 @@
    "city": "munchen",
    "items": [
     {
-     "time": "午前",
-     "title": "ゆっくり起きて前日の食料で朝食 → 英国庭園やマリエン広場周辺を散策",
-     "note": "祝日でお店・レストランの多くが休み。昼はホフブロイハウス等が開いていれば（要確認）、なければ手持ちの食料で",
-     "kind": "meal"
+     "time": "09:00",
+     "title": "起床・朝食",
+     "kind": "stay",
+     "note": "クリスマス当日。翌日が早いので、旧市街を中心にゆったり観光する日。祝日のため、飲食店や施設の営業状況に注意 ※要確認"
     },
     {
-     "time": "15:00–17:00",
+     "time": "10:00",
+     "title": "ホテルを出発",
+     "kind": "stay",
+     "note": "旧市街へは徒歩で。夜まで外にいるので、防寒を"
+    },
+    {
+     "time": "10:20",
+     "title": "カールス広場・歩行者天国",
+     "kind": "sight",
+     "note": "現地名：Karlsplatz（Stachus）\n噴水とカールス門。ここから旧市街の歩行者天国（Neuhauser Straße）が始まる\n次へ：歩行者天国を徒歩約8分でフラウエン教会",
+     "maps": [
+      {
+       "label": "カールス広場",
+       "url": "https://maps.google.com/?q=Karlsplatz+Stachus+M%C3%BCnchen"
+      }
+     ]
+    },
+    {
+     "time": "10:45",
+     "title": "フラウエン教会",
+     "kind": "sight",
+     "note": "現地名：Frauenkirche\n2本の塔が目印の大聖堂。祝日はミサの時間は見学できないことがある ※要確認\n次へ：徒歩約5分でマリエン広場",
+     "maps": [
+      {
+       "label": "フラウエン教会",
+       "url": "https://maps.google.com/?q=Frauenkirche+M%C3%BCnchen"
+      }
+     ]
+    },
+    {
+     "time": "11:00",
+     "title": "マリエン広場・新市庁舎",
+     "kind": "sight",
+     "note": "現地名：Marienplatz / Neues Rathaus\n新市庁舎の仕掛け時計（グロッケンシュピール）は、11:00ごろ。冬は12:00にも動く ※要確認\n次へ：徒歩約4分でヴィクトゥアリエン市場",
+     "maps": [
+      {
+       "label": "マリエン広場",
+       "url": "https://maps.google.com/?q=Marienplatz+M%C3%BCnchen"
+      }
+     ]
+    },
+    {
+     "time": "11:30",
+     "title": "ヴィクトゥアリエン市場周辺を散策",
+     "kind": "sight",
+     "note": "現地名：Viktualienmarkt\n祝日は屋台の多くが休み。周辺の雰囲気を見るだけでOK ※要確認",
+     "maps": [
+      {
+       "label": "ヴィクトゥアリエン市場",
+       "url": "https://maps.google.com/?q=Viktualienmarkt+M%C3%BCnchen"
+      }
+     ]
+    },
+    {
+     "time": "12:00",
+     "title": "バイエルン料理の昼食",
+     "kind": "meal",
+     "note": "ホフブロイハウスなどが開いていれば（25日の営業は要確認）。祝日で閉まっている店が多いので、予約できる店は予約を ※要確認",
+     "maps": [
+      {
+       "label": "ホフブロイハウス",
+       "url": "https://maps.google.com/?q=Hofbr%C3%A4uhaus+M%C3%BCnchen"
+      }
+     ]
+    },
+    {
+     "time": "13:15",
+     "title": "レジデンツ外観・ホーフガルテン",
+     "kind": "sight",
+     "note": "現地名：Residenz / Hofgarten\n内部には入らず、外観と庭園を歩く。ホーフガルテンは入場無料\n次へ：徒歩約5分でバイエルン国立歌劇場",
+     "maps": [
+      {
+       "label": "レジデンツ",
+       "url": "https://maps.google.com/?q=Residenz+M%C3%BCnchen"
+      }
+     ]
+    },
+    {
+     "time": "14:15",
+     "title": "バイエルン国立歌劇場（Nationaltheater）に到着",
+     "kind": "sight",
+     "note": "現地名：Bayerische Staatsoper / Nationaltheater（Max-Joseph-Platz）\n開演の45分前に着く。入口で手荷物検査があるかもしれない ※要確認",
+     "maps": [
+      {
+       "label": "国立歌劇場",
+       "url": "https://maps.google.com/?q=Nationaltheater+M%C3%BCnchen"
+      }
+     ]
+    },
+    {
+     "time": "15:00〜17:20",
      "title": "バレエ『くるみ割り人形』鑑賞",
-     "note": "チケット取得済み。余裕をもって会場へ",
      "kind": "ticket",
      "badge": {
       "label": "予約済",
       "tone": "ok"
-     }
+     },
+     "note": "チケット取得済み。余裕をもって会場へ。公式の公演時間は休憩込み2時間20分"
     },
     {
-     "time": "夜",
-     "title": "夕食",
-     "note": "開いているお店があれば（祝日・要確認）。なければホテルで蓄えた食料を",
-     "kind": "meal"
+     "time": "17:30",
+     "title": "夜の旧市街を散策",
+     "kind": "sight",
+     "note": "ライトアップされたマリエン広場まわりなどを、無理せず歩く。祝日なので店は閉まっていることが多い ※要確認"
+    },
+    {
+     "time": "18:00",
+     "title": "夕食・ビール",
+     "kind": "meal",
+     "note": "祝日のため営業状況に注意。開いている店を17:30の散策中に探しておく ※要確認"
+    },
+    {
+     "time": "20:00",
+     "title": "ホテルに帰着・翌日の準備",
+     "kind": "stay",
+     "note": "翌朝は6:00起床、6:40チェックアウト。荷物は今夜のうちにまとめる"
+    },
+    {
+     "time": "20:10",
+     "title": "翌日の荷物預けが可能か、ホテルで確認",
+     "kind": "stay",
+     "note": "6:40のチェックアウト後に荷物を預かってもらえるか、預け場所と受け取り時間（16:00ごろ回収の予定）をフロントで確認。預けられない場合は別の方法を考える ※要確認"
+    },
+    {
+     "time": "20:20",
+     "title": "12/26 の Bayern-Ticket を購入",
+     "kind": "ticket",
+     "badge": {
+      "label": "未購入",
+      "tone": "warn"
+     },
+     "note": "2等・大人2名・合計47€（購入時の価格を確認 ※要確認）。12/26は土曜日かつ祝日で、当日0時から翌日3時まで有効。ミュンヘン〜フュッセンの往復と、ザルツブルク行きの RE5 に使う。DB Navigator アプリか bahn.de で買える",
+     "maps": [
+      {
+       "label": "DB Navigator（公式）",
+       "url": "https://int.bahn.de/en/booking-information/db-navigator"
+      },
+      {
+       "label": "bahn.de で検索・購入",
+       "url": "https://www.bahn.de/"
+      }
+     ]
+    },
+    {
+     "time": "22:00",
+     "title": "就寝目標",
+     "kind": "stay",
+     "note": "翌日は早起き（6:00）"
     },
     {
      "time": "—",
      "title": "ミュンヘン泊",
-     "note": "2連泊目",
-     "kind": "stay"
+     "kind": "stay",
+     "note": "2連泊目"
     }
    ]
   },
@@ -536,65 +670,542 @@
    "city": "salzburg",
    "items": [
     {
-     "time": "〜07:00",
-     "title": "ホテルをチェックアウト、荷物を預ける",
-     "note": "手ぶらで出発。預け可否を事前に確認",
-     "kind": "stay"
+     "time": "—",
+     "title": "交通チケット：Bayern-Ticket（バイエルンチケット）",
+     "kind": "ticket",
+     "badge": {
+      "label": "未購入",
+      "tone": "warn"
+     },
+     "note": "2等・大人2名の合計47€（購入時の価格を確認 ※要確認）。まだ買っていません\n12/26は土曜日かつ祝日。当日0時から翌日3時まで有効\n対象の普通列車は、時間を自由に変えて乗れる\nミュンヘン〜フュッセンの往復と、ミュンヘン〜ザルツブルク中央駅の RE5 に使う\nICE・EC・RJなどの長距離列車は対象外\n城への路線バスで使えるかは要確認 ※要確認\n購入は12/25の夜まで（DB Navigator アプリか bahn.de）",
+     "maps": [
+      {
+       "label": "DB Navigator（公式）",
+       "url": "https://int.bahn.de/en/booking-information/db-navigator"
+      },
+      {
+       "label": "bahn.de で検索・購入",
+       "url": "https://www.bahn.de/"
+      }
+     ]
     },
     {
-     "time": "07:40頃",
-     "title": "ミュンヘン中央駅発 → フュッセン駅",
-     "note": "約2時間／9:40頃着。12/26は祝日（日曜ダイヤの可能性）・本数が少ないので要確認 ※時刻は仮",
-     "kind": "move",
-     "mode": "rail",
+     "time": "—",
+     "title": "遅れたとき・乗り遅れたときの代替案",
+     "kind": "ticket",
+     "note": "09:50のバスを逃したら、10:20発を確認\nプランAに間に合わなければ、プランBに切り替える\n14:20のフュッセン発を逃したら、15:20発を候補に DB Navigator で再検索\nザルツブルク行きの予備便：ミュンヘン18:55発 → 20:46着\n帰りのバスは、26日当日の時刻を現地で再確認\nザルツブルク方面は工事でダイヤが変わることがあるので、当日の運行情報も確認\n鉄道は公式時刻表にもとづく予定で、予約済みではありません"
+    },
+    {
+     "time": "06:00",
+     "title": "起床",
+     "kind": "stay",
+     "note": "前夜に荷物をまとめておく",
      "placeId": "munchen"
     },
     {
-     "time": "09:50頃",
-     "title": "フュッセン駅前からバス78番でホーエンシュヴァンガウ（約10〜15分）",
-     "note": "73番も可。ダイヤは要確認",
+     "time": "06:40",
+     "title": "チェックアウト・ホテルに荷物を預ける",
+     "kind": "stay",
+     "note": "手ぶらで出発。預け可否は12/25に確認 ※要確認",
+     "placeId": "munchen"
+    },
+    {
+     "time": "07:00",
+     "title": "ミュンヘン中央駅に到着・朝食を調達",
+     "kind": "meal",
+     "note": "朝食と移動中の軽食を駅で買う",
+     "maps": [
+      {
+       "label": "ミュンヘン中央駅",
+       "url": "https://maps.google.com/?q=M%C3%BCnchen+Hauptbahnhof"
+      }
+     ],
+     "placeId": "munchen"
+    },
+    {
+     "time": "07:20",
+     "title": "ホームに到着",
      "kind": "move",
-     "mode": "bus"
+     "mode": "rail",
+     "note": "発車案内でホームを確認。Bayern-Ticket は乗る前に有効にしておく",
+     "placeId": "munchen"
     },
     {
-     "time": "10:10〜12:30",
-     "title": "ノイシュヴァンシュタイン城を眺める",
-     "note": "城内には入らない。ふもとから徒歩約30〜40分。マリエン橋は冬は凍結で閉鎖のことが多い（要確認）。閉鎖なら途中の展望ポイントから。余裕があればアルプ湖・ホーエンシュヴァンガウ城も",
-     "kind": "sight"
-    },
-    {
-     "time": "12:30",
-     "title": "昼食",
-     "note": "ホーエンシュヴァンガウの村で",
-     "kind": "meal"
-    },
-    {
-     "time": "13:10",
-     "title": "バスでフュッセン駅へ",
-     "note": "バスの本数は少なめ。1本逃すと電車が1時間遅れる前提で",
      "kind": "move",
-     "mode": "bus"
+     "mode": "rail",
+     "stops": [
+      {
+       "time": "07:39",
+       "title": "ミュンヘン中央駅発",
+       "badge": {
+        "label": "時刻表",
+        "tone": "info"
+       },
+       "note": "公式時刻表。Bayern-Ticket の普通列車（予約不要）",
+       "gap": "約44分",
+       "placeId": "munchen",
+       "maps": [
+        {
+         "label": "ミュンヘン中央駅",
+         "url": "https://maps.google.com/?q=M%C3%BCnchen+Hauptbahnhof"
+        }
+       ]
+      },
+      {
+       "time": "08:23",
+       "title": "Buchloe着",
+       "gap": "乗り換え8分",
+       "note": "乗り換えは8分。同じホームか案内を確認。遅れると接続を逃す"
+      },
+      {
+       "time": "08:31",
+       "title": "Buchloe発",
+       "badge": {
+        "label": "時刻表",
+        "tone": "info"
+       },
+       "gap": "約71分"
+      },
+      {
+       "time": "09:42",
+       "title": "フュッセン駅着",
+       "placeId": "fussen",
+       "note": "バスへの乗り換えは8分",
+       "maps": [
+        {
+         "label": "フュッセン駅",
+         "url": "https://maps.google.com/?q=F%C3%BCssen+Bahnhof"
+        }
+       ]
+      }
+     ],
+     "placeId": "munchen"
     },
     {
-     "time": "14:20頃",
-     "title": "フュッセン発 → ミュンヘン中央駅",
-     "note": "約2時間／16:20頃着。最終の帰りの便は18時台の情報（要確認）。遅くとも16時台の便に乗る",
+     "time": "09:50",
+     "title": "フュッセン駅前から1178番バスで、ホーエンシュヴァンガウへ",
      "kind": "move",
-     "mode": "rail"
+     "mode": "bus",
+     "badge": {
+      "label": "バス・要確認",
+      "tone": "warn"
+     },
+     "placeId": "fussen",
+     "note": "2026年12月13日の路線改編で、旧78番は1178番、旧73番は1173番になった。26日の時刻は現地で確認\n約10分で Hohenschwangau, Neuschwanstein Castles に着く\n09:50を逃したら10:20発が候補 ※要確認",
+     "maps": [
+      {
+       "label": "フュッセン駅",
+       "url": "https://maps.google.com/?q=F%C3%BCssen+Bahnhof"
+      }
+     ]
     },
     {
-     "time": "16:20〜17:10",
+     "time": "10:00頃",
+     "title": "Hohenschwangau, Neuschwanstein Castles に到着",
+     "kind": "move",
+     "mode": "bus",
+     "placeId": "neuschwanstein",
+     "note": "ここから城まで歩く",
+     "maps": [
+      {
+       "label": "ホーエンシュヴァンガウ",
+       "url": "https://maps.google.com/?q=Hohenschwangau+Neuschwanstein+Castles+bus+stop"
+      }
+     ]
+    },
+    {
+     "time": "10:10",
+     "title": "徒歩で登り始める",
+     "kind": "move",
+     "mode": "other",
+     "placeId": "neuschwanstein",
+     "note": "城まで徒歩30〜40分を想定。冬は路面が凍ることがあるので、滑りにくい靴で ※路面は要確認"
+    },
+    {
+     "time": "10:50",
+     "title": "ノイシュヴァンシュタイン城に到着",
+     "kind": "sight",
+     "placeId": "neuschwanstein",
+     "note": "現地名：Schloss Neuschwanstein\n城内には入らず、外観と景色を楽しむ",
+     "maps": [
+      {
+       "label": "ノイシュヴァンシュタイン城",
+       "url": "https://maps.google.com/?q=Schloss+Neuschwanstein"
+      }
+     ]
+    },
+    {
+     "time": "11:00",
+     "title": "外観鑑賞・写真撮影・マリエン橋",
+     "kind": "sight",
+     "placeId": "neuschwanstein",
+     "note": "現地名：Marienbrücke\nマリエン橋は積雪や凍結で閉鎖されることがある。閉鎖のときは無理に立ち入らず、城のまわりの展望スポットから眺める ※要確認",
+     "maps": [
+      {
+       "label": "マリエン橋",
+       "url": "https://maps.google.com/?q=Marienbr%C3%BCcke+Neuschwanstein"
+      }
+     ]
+    },
+    {
+     "time": "11:30",
+     "title": "プランを選ぶ（早めに帰る／ゆったり観光）",
+     "kind": "sight",
+     "choose": true,
+     "placeId": "neuschwanstein",
+     "note": "景色と時間に合わせて、ここで決めればOK。選んだプランは保存され、次の予定や時刻も連動する"
+    },
+    {
+     "time": "11:30",
+     "title": "下山開始",
+     "kind": "move",
+     "mode": "other",
+     "plan": "a",
+     "placeId": "neuschwanstein"
+    },
+    {
+     "time": "12:00",
+     "title": "ふもとに到着",
+     "kind": "move",
+     "mode": "other",
+     "plan": "a",
+     "placeId": "neuschwanstein"
+    },
+    {
+     "time": "12:00〜12:30",
+     "title": "アルプ湖を散策・軽食",
+     "kind": "sight",
+     "note": "現地名：Alpsee",
+     "plan": "a",
+     "placeId": "neuschwanstein"
+    },
+    {
+     "time": "12:35",
+     "title": "バス停に到着",
+     "kind": "move",
+     "mode": "bus",
+     "plan": "a",
+     "placeId": "neuschwanstein"
+    },
+    {
+     "time": "12:45",
+     "title": "フュッセン駅行きバス（候補）",
+     "kind": "move",
+     "mode": "bus",
+     "badge": {
+      "label": "バス・要確認",
+      "tone": "warn"
+     },
+     "note": "帰りのバスの時刻は、26日当日に現地で確認 ※要確認",
+     "plan": "a",
+     "placeId": "neuschwanstein"
+    },
+    {
+     "time": "12:54",
+     "title": "フュッセン駅に到着（予定）",
+     "kind": "move",
+     "mode": "rail",
+     "placeId": "fussen",
+     "plan": "a"
+    },
+    {
+     "kind": "move",
+     "mode": "rail",
+     "stops": [
+      {
+       "time": "13:20",
+       "title": "フュッセン発",
+       "badge": {
+        "label": "時刻表",
+        "tone": "info"
+       },
+       "gap": "約68分",
+       "placeId": "fussen",
+       "note": "公式時刻表。Bayern-Ticket の普通列車"
+      },
+      {
+       "time": "14:28",
+       "title": "Buchloe着",
+       "gap": "乗り換え8分"
+      },
+      {
+       "time": "14:36",
+       "title": "Buchloe発",
+       "badge": {
+        "label": "時刻表",
+        "tone": "info"
+       },
+       "gap": "約43分"
+      },
+      {
+       "time": "15:19",
+       "title": "ミュンヘン中央駅着",
+       "placeId": "munchen",
+       "maps": [
+        {
+         "label": "ミュンヘン中央駅",
+         "url": "https://maps.google.com/?q=M%C3%BCnchen+Hauptbahnhof"
+        }
+       ]
+      }
+     ],
+     "placeId": "fussen",
+     "plan": "a"
+    },
+    {
+     "time": "15:35",
      "title": "ホテルで荷物を回収",
-     "note": "ミュンヘン中央駅北口周辺。徒歩圏内",
-     "kind": "stay"
+     "kind": "stay",
+     "placeId": "munchen",
+     "plan": "a"
     },
     {
-     "time": "17:30頃",
-     "title": "ミュンヘン中央駅発 → ザルツブルク中央駅",
-     "note": "約1.5〜2時間／19:00〜19:30着 ※時刻は仮・要確認",
+     "time": "16:00",
+     "title": "中央駅のまわりで食事・休憩",
+     "kind": "meal",
+     "placeId": "munchen",
+     "plan": "a"
+    },
+    {
+     "time": "16:35",
+     "title": "ホームに到着",
      "kind": "move",
      "mode": "rail",
-     "placeId": "munchen"
+     "placeId": "munchen",
+     "plan": "a"
+    },
+    {
+     "kind": "move",
+     "mode": "rail",
+     "stops": [
+      {
+       "time": "16:55",
+       "title": "ミュンヘン中央駅発（RE5 79033）",
+       "badge": {
+        "label": "時刻表",
+        "tone": "info"
+       },
+       "gap": "約1時間51分",
+       "placeId": "munchen",
+       "note": "公式時刻表。予約済みではありません。Bayern-Ticket で乗る",
+       "maps": [
+        {
+         "label": "ミュンヘン中央駅",
+         "url": "https://maps.google.com/?q=M%C3%BCnchen+Hauptbahnhof"
+        }
+       ]
+      },
+      {
+       "time": "18:46",
+       "title": "ザルツブルク中央駅着",
+       "placeId": "salzburg",
+       "maps": [
+        {
+         "label": "ザルツブルク中央駅",
+         "url": "https://maps.google.com/?q=Salzburg+Hauptbahnhof"
+        }
+       ]
+      }
+     ],
+     "placeId": "munchen",
+     "plan": "a"
+    },
+    {
+     "time": "19:15",
+     "title": "ホテルにチェックイン",
+     "kind": "stay",
+     "placeId": "salzburg",
+     "plan": "a"
+    },
+    {
+     "time": "19:45",
+     "title": "夕食・余裕があれば夜の旧市街を散策",
+     "kind": "meal",
+     "placeId": "salzburg",
+     "plan": "a"
+    },
+    {
+     "time": "11:30",
+     "title": "マリエン橋・周辺の散策を続ける",
+     "kind": "sight",
+     "placeId": "neuschwanstein",
+     "plan": "b"
+    },
+    {
+     "time": "11:50",
+     "title": "下山開始",
+     "kind": "move",
+     "mode": "other",
+     "plan": "b",
+     "placeId": "neuschwanstein"
+    },
+    {
+     "time": "12:20",
+     "title": "ふもとに到着",
+     "kind": "move",
+     "mode": "other",
+     "plan": "b",
+     "placeId": "neuschwanstein"
+    },
+    {
+     "time": "12:20〜12:45",
+     "title": "アルプ湖・ホーエンシュヴァンガウ城の外観",
+     "kind": "sight",
+     "note": "現地名：Alpsee / Schloss Hohenschwangau",
+     "plan": "b",
+     "placeId": "neuschwanstein"
+    },
+    {
+     "time": "12:45〜13:20",
+     "title": "昼食",
+     "kind": "meal",
+     "plan": "b",
+     "placeId": "neuschwanstein"
+    },
+    {
+     "time": "13:25",
+     "title": "バス停に到着",
+     "kind": "move",
+     "mode": "bus",
+     "plan": "b",
+     "placeId": "neuschwanstein"
+    },
+    {
+     "time": "13:40",
+     "title": "フュッセン駅行きバス（候補）",
+     "kind": "move",
+     "mode": "bus",
+     "badge": {
+      "label": "バス・要確認",
+      "tone": "warn"
+     },
+     "note": "帰りのバスの時刻は、26日当日に現地で確認 ※要確認",
+     "plan": "b",
+     "placeId": "neuschwanstein"
+    },
+    {
+     "time": "13:50",
+     "title": "フュッセン駅に到着（予定）",
+     "kind": "move",
+     "mode": "rail",
+     "placeId": "fussen",
+     "plan": "b"
+    },
+    {
+     "kind": "move",
+     "mode": "rail",
+     "stops": [
+      {
+       "time": "14:20",
+       "title": "フュッセン発",
+       "badge": {
+        "label": "時刻表",
+        "tone": "info"
+       },
+       "gap": "約68分",
+       "placeId": "fussen",
+       "note": "公式時刻表。逃したら15:20発を DB Navigator で再検索"
+      },
+      {
+       "time": "15:28",
+       "title": "Buchloe着",
+       "gap": "乗り換え8分"
+      },
+      {
+       "time": "15:36",
+       "title": "Buchloe発",
+       "badge": {
+        "label": "時刻表",
+        "tone": "info"
+       },
+       "gap": "約43分"
+      },
+      {
+       "time": "16:19",
+       "title": "ミュンヘン中央駅着",
+       "placeId": "munchen",
+       "maps": [
+        {
+         "label": "ミュンヘン中央駅",
+         "url": "https://maps.google.com/?q=M%C3%BCnchen+Hauptbahnhof"
+        }
+       ]
+      }
+     ],
+     "placeId": "fussen",
+     "plan": "b"
+    },
+    {
+     "time": "16:35",
+     "title": "ホテルで荷物を回収",
+     "kind": "stay",
+     "placeId": "munchen",
+     "plan": "b"
+    },
+    {
+     "time": "17:00",
+     "title": "中央駅のまわりで軽食・休憩",
+     "kind": "meal",
+     "placeId": "munchen",
+     "plan": "b"
+    },
+    {
+     "time": "17:35",
+     "title": "ホームに到着",
+     "kind": "move",
+     "mode": "rail",
+     "placeId": "munchen",
+     "plan": "b"
+    },
+    {
+     "kind": "move",
+     "mode": "rail",
+     "stops": [
+      {
+       "time": "17:55",
+       "title": "ミュンヘン中央駅発（RE5 79037）",
+       "badge": {
+        "label": "時刻表",
+        "tone": "info"
+       },
+       "gap": "約1時間51分",
+       "placeId": "munchen",
+       "note": "公式時刻表。予約済みではありません。Bayern-Ticket で乗る",
+       "maps": [
+        {
+         "label": "ミュンヘン中央駅",
+         "url": "https://maps.google.com/?q=M%C3%BCnchen+Hauptbahnhof"
+        }
+       ]
+      },
+      {
+       "time": "19:46",
+       "title": "ザルツブルク中央駅着",
+       "placeId": "salzburg",
+       "maps": [
+        {
+         "label": "ザルツブルク中央駅",
+         "url": "https://maps.google.com/?q=Salzburg+Hauptbahnhof"
+        }
+       ]
+      }
+     ],
+     "placeId": "munchen",
+     "plan": "b"
+    },
+    {
+     "time": "20:15",
+     "title": "ホテルにチェックイン",
+     "kind": "stay",
+     "placeId": "salzburg",
+     "plan": "b"
+    },
+    {
+     "time": "20:30",
+     "title": "夕食",
+     "kind": "meal",
+     "placeId": "salzburg",
+     "plan": "b"
     },
     {
      "time": "—",
@@ -602,7 +1213,65 @@
      "note": "ザルツブルク中央駅周辺",
      "kind": "stay"
     }
-   ]
+   ],
+   "plans": {
+    "default": "a",
+    "options": [
+     {
+      "id": "a",
+      "label": "早めに帰る"
+     },
+     {
+      "id": "b",
+      "label": "ゆったり観光"
+     }
+    ],
+    "compare": [
+     {
+      "label": "下山開始",
+      "values": {
+       "a": "11:30",
+       "b": "11:50"
+      }
+     },
+     {
+      "label": "バス出発候補",
+      "values": {
+       "a": "12:45",
+       "b": "13:40"
+      }
+     },
+     {
+      "label": "フュッセン発",
+      "values": {
+       "a": "13:20",
+       "b": "14:20"
+      }
+     },
+     {
+      "label": "ミュンヘン着",
+      "values": {
+       "a": "15:19",
+       "b": "16:19"
+      }
+     },
+     {
+      "label": "ミュンヘン発",
+      "values": {
+       "a": "16:55",
+       "b": "17:55"
+      }
+     },
+     {
+      "label": "ザルツブルク着",
+      "values": {
+       "a": "18:46",
+       "b": "19:46"
+      }
+     }
+    ],
+    "note": "11:30までの予定は共通です。【時刻表】は公式ダイヤ、バスは未確認、それ以外の時刻は行動の目安です。"
+   }
   },
   {
    "date": "2026-12-27",
@@ -696,6 +1365,12 @@
      "kind": "meal"
     },
     {
+     "time": "夜",
+     "title": "明日の準備：免税書類・レシート・購入品をまとめる",
+     "kind": "stay",
+     "note": "タックスリファンド用に、免税書類、購入時のレシート、免税対象の購入品、返金用のクレジットカードをひとまとめにする\n預け荷物に入れる免税品は、荷物を預ける前に手続きするので、すぐ取り出せるようにしておく"
+    },
+    {
      "time": "—",
      "title": "ウィーン泊",
      "note": "ウィーン中央駅周辺",
@@ -710,15 +1385,91 @@
    "city": null,
    "items": [
     {
-     "time": "07:30頃",
-     "title": "空港へ移動（ウィーン中央駅から電車で約20分）",
-     "note": "空港には8:30〜8:45ごろ着を目安に（出発2時間前）",
+     "time": "05:45",
+     "title": "起床",
+     "kind": "stay"
+    },
+    {
+     "time": "06:15",
+     "title": "持ち物チェック（タックスリファンド）",
+     "kind": "ticket",
+     "note": "□ パスポート\n□ 搭乗券\n□ 免税書類\n□ 購入時のレシート\n□ 免税対象の購入品\n□ 返金用のクレジットカード"
+    },
+    {
+     "time": "06:30",
+     "title": "チェックアウト",
+     "kind": "stay"
+    },
+    {
+     "time": "06:45",
+     "title": "ウィーン中央駅に到着",
      "kind": "move",
-     "mode": "other"
+     "mode": "rail",
+     "maps": [
+      {
+       "label": "ウィーン中央駅",
+       "url": "https://maps.google.com/?q=Wien+Hauptbahnhof"
+      }
+     ]
+    },
+    {
+     "time": "07:00頃",
+     "title": "空港行きの電車",
+     "kind": "move",
+     "mode": "rail",
+     "badge": {
+      "label": "暫定時刻",
+      "tone": "warn"
+     },
+     "note": "電車で約20分。時刻は暫定で、当日に確認 ※要確認",
+     "maps": [
+      {
+       "label": "ウィーン国際空港",
+       "url": "https://maps.google.com/?q=Vienna+International+Airport"
+      }
+     ]
+    },
+    {
+     "time": "〜07:30",
+     "title": "ウィーン国際空港に到着",
+     "kind": "move",
+     "mode": "other",
+     "note": "遅くとも07:30までに着く。出発の3時間15分前の目安"
+    },
+    {
+     "time": "07:30〜08:00",
+     "title": "免税品の税関手続き（DEV）",
+     "kind": "sight",
+     "note": "現地名：Digital Export Validation（DEV）\n自動端末でパスポートと搭乗券をスキャンし、預け荷物に入れる免税品を選んで、税関の承認を受ける。承認後、指示されたチェックインカウンターへ\n預け荷物に入れる免税品は、荷物を預ける前に手続きする\n手荷物の免税品は、保安検査のあと、搭乗ゲート付近の DEV カウンターで手続き\nカウンターで手伝ってもらうと、有料の場合がある（カードのみ）※要確認\n税関の承認後、免税事業者の案内に従って返金手続き\nドイツ、チェコなど EU 加盟国で買った対象品も含む\nレシートの原本・パスポート・購入品が必要"
+    },
+    {
+     "time": "08:00〜08:30",
+     "title": "ANA チェックイン・荷物を預ける",
+     "kind": "move",
+     "mode": "flight"
+    },
+    {
+     "time": "08:30〜09:15",
+     "title": "保安検査・出国審査・残りの免税手続き",
+     "kind": "move",
+     "mode": "other",
+     "note": "手荷物の免税品は、ここで DEV カウンターへ"
+    },
+    {
+     "time": "09:15〜09:55",
+     "title": "朝食・ラウンジ・最後の買い物",
+     "kind": "meal"
+    },
+    {
+     "time": "10:00",
+     "title": "搭乗口に到着（目標）",
+     "kind": "move",
+     "mode": "flight",
+     "note": "目標時刻。搭乗口は当日の案内で確認"
     },
     {
      "time": "10:45",
-     "title": "ウィーン発（ANA）",
+     "title": "NH206 ウィーン発（ANA）",
      "kind": "move",
      "mode": "flight"
     },
@@ -727,6 +1478,13 @@
      "title": "機内泊",
      "note": "羽田へ",
      "kind": "stay"
+    },
+    {
+     "time": "12/30 6:55",
+     "title": "羽田に到着（NH206）",
+     "kind": "move",
+     "mode": "flight",
+     "placeId": "tokyo"
     }
    ],
    "placeId": "wien"

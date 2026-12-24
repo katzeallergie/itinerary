@@ -2,7 +2,8 @@
 import { recordOf } from '../lib/geo';
 import type { ClientTrip } from '../lib/clientData';
 import { fromClient, overrideNowClient } from '../lib/clientEvents';
-import { nextState } from '../lib/events';
+import { activeEvents, nextState } from '../lib/events';
+import { currentChoice } from './plans';
 import type { Trip } from '../lib/trip';
 import { eventWeather } from './weather-ui';
 import { panelHTML } from './panel';
@@ -72,13 +73,17 @@ async function initNext(params: URLSearchParams, today: string): Promise<void> {
   const slug = cards[0].getAttribute('href')!.split('/')[2];
   try {
     const ct = (await (await fetch(`/trips/${slug}/events.json`)).json()) as ClientTrip;
-    const events = ct.events.map(fromClient);
+    const allEvents = ct.events.map(fromClient);
     const fixed = params.get('today') ? overrideNowClient(ct, params.get('today')!, params.get('time'), Date.now()) : null;
     const now = () => fixed ?? Date.now();
     const render = () => {
+      // 詳細ページで選んだプランの予定だけで、次の予定を決める
+      const choice = currentChoice(ct, params.get('plan'));
+      const events = activeEvents(allEvents, choice);
       const s = nextState({ start: ct.start, end: ct.end }, events, now());
+      const pd = ct.plans?.find((p) => p.d === s.today);
       host.hidden = false;
-      host.innerHTML = `<p class="home-now-t"><a href="/trips/${slug}/">${esc(ct.title)}</a></p>${panelHTML(ct, s, now(), { mode: 'home', slug })}`;
+      host.innerHTML = `<p class="home-now-t"><a href="/trips/${slug}/">${esc(ct.title)}</a></p>${panelHTML(ct, s, now(), { mode: 'home', slug, plan: pd ? { def: pd, sel: choice[pd.b] } : undefined })}`;
       const e = s.next && ct.events.find((x) => x.id === s.next!.id);
       if (e) void eventWeather(ct, e).then((h) => h && ($('[data-now-wx]', host)!.innerHTML = h)).catch(() => {});
     };
@@ -86,6 +91,7 @@ async function initNext(params: URLSearchParams, today: string): Promise<void> {
     if (fixed === null) {
       setInterval(render, 30_000);
       document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && render());
+      addEventListener('storage', render);
     }
   } catch {
     /* 圏外で events.json が無いときは、次の予定を出さずに一覧だけ見せる */

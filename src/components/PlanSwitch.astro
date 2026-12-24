@@ -1,0 +1,19 @@
+---
+// 1日に複数のプランがある日だけで使う、プラン切り替えスイッチ（片手で押しやすい大きさ）。
+// JS が動くまでは隠しておく（JS が無いときは、両方のプランをそのまま並べて見せる）。
+interface Props {
+  block: string;
+  options: { id: string; label: string }[];
+  selected: string;
+}
+const { block, options, selected } = Astro.props;
+const idx = Math.max(0, options.findIndex((o) => o.id === selected));
+---
+
+<div class="pseg" role="group" aria-label="行動プラン" data-pseg data-block={block} style={`--n:${options.length};--i:${idx}`} hidden>
+  {
+    options.map((o) => (
+      <button type="button" data-plan-set data-block={block} data-plan={o.id} aria-pressed={o.id === selected}>{o.label}</button>
+    ))
+  }
+</div>

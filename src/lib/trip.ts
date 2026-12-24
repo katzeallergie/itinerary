@@ -9,7 +9,8 @@ export interface MapLink {
 }
 export interface Badge {
   label: string;
-  tone: 'ok' | 'warn' | 'tbd';
+  /** info: 公式時刻表など、予約ではない参考情報 */
+  tone: 'ok' | 'warn' | 'tbd' | 'info';
 }
 /** 乗り換えなど、複数の地点をつなぐ移動の1地点 */
 export interface Stop {
@@ -35,6 +36,24 @@ export interface Item {
   tbd?: boolean;
   /** この予定の場所。省略すると日の既定（出発の朝は出発地、など） */
   placeId?: string;
+  /** 日に plans があるとき、この予定が属するプランのID。省略は全プランで共通 */
+  plan?: string;
+  /** プランを切り替えるスイッチをこの項目の下に出す */
+  choose?: boolean;
+}
+/** 1日に複数の行動プランがあるとき、選べる案 */
+export interface PlanOption {
+  id: string;
+  label: string;
+}
+export interface DayPlans {
+  /** 初めて開いたときに選ばれているプラン */
+  default: string;
+  options: PlanOption[];
+  /** 主要な時刻の比較（values はプランIDごとの表示） */
+  compare?: { label: string; values: Record<string, string> }[];
+  /** 比較カードの下の注意書き */
+  note?: string;
 }
 export interface Day {
   /** YYYY-MM-DD（現地の日付） */
@@ -45,6 +64,8 @@ export interface Day {
   city: string | null;
   /** 日の既定の場所。city が null の日（出発・帰国）で、国内でない場合に指定 */
   placeId?: string;
+  /** 複数の行動プランから選ぶ日だけに付ける */
+  plans?: DayPlans;
   items: Item[];
 }
 export interface City {

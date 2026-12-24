@@ -27,6 +27,8 @@ export interface TripEvent {
   maps: MapLink[];
   /** 時刻に「頃」が付いている */
   approx?: boolean;
+  /** その日の複数プランのうち、この予定が属するプランのID（共通の予定は付かない） */
+  plan?: string;
 }
 
 export const blockIdsOf = (trip: Pick<Trip, 'days'>): string[] => {
@@ -124,6 +126,7 @@ export function buildEvents(trip: Trip): TripEvent[] {
           kind,
           maps: maps ?? [],
           approx: c.approx || undefined,
+          plan: item.plan,
           order: order++,
         });
         void src;
@@ -156,6 +159,33 @@ export function buildEvents(trip: Trip): TripEvent[] {
   return out
     .sort((a, b) => a.start - b.start || a.order - b.order)
     .map(({ order: _o, ...e }) => e);
+}
+
+/** 日ブロックID → 選ばれているプランID */
+export type PlanChoice = Record<string, string>;
+
+/** 日ごとのプランの定義（ブラウザへ渡す形と同じ） */
+export interface PlanDef {
+  /** 日ブロックID */
+  b: string;
+  d: string;
+  def: string;
+  opts: { id: string; l: string }[];
+}
+
+/** 保存された選択を、実在するプランだけに整える。未選択・不正な値は既定にする。 */
+export function resolveChoice(plans: PlanDef[] | undefined, stored: Record<string, string> | null | undefined): PlanChoice {
+  const out: PlanChoice = {};
+  for (const p of plans ?? []) {
+    const v = stored?.[p.b] ?? stored?.[p.d];
+    out[p.b] = v && p.opts.some((o) => o.id === v) ? v : p.def;
+  }
+  return out;
+}
+
+/** 選ばれていないプランの予定を取り除く。次の予定・カウントダウン・進行中の判定は、必ずこの結果で行う。 */
+export function activeEvents<T extends { block: string; plan?: string }>(events: T[], choice: PlanChoice): T[] {
+  return events.filter((e) => !e.plan || choice[e.block] === e.plan);
 }
 
 export interface Now {
