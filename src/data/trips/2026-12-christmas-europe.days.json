@@ -408,21 +408,69 @@
    "city": "munchen",
    "items": [
     {
-     "time": "午前",
-     "title": "ゆっくり朝食・チェックアウト前に近場を散歩（任意）",
-     "note": "例：ベルリン中央駅周辺〜シュプレー川沿い、博物館島、ウンター・デン・リンデンなど",
-     "kind": "meal"
+     "time": "10:00頃",
+     "title": "ホテルをチェックアウト・荷物を預ける",
+     "kind": "stay",
+     "note": "Motel One Berlin-Hauptbahnhof。荷物はフロントで預かってもらう（現地で確認）※要確認\n次へ：S-Bahn で Hauptbahnhof → Ostbahnhof（S3/S5/S7/S9・5駅・約13分）。10:30ごろ出発",
+     "maps": [
+      {
+       "label": "Motel One Berlin-Hauptbahnhof",
+       "url": "https://maps.google.com/?q=Motel+One+Berlin-Hauptbahnhof"
+      }
+     ]
     },
     {
-     "time": "〜12:00",
-     "title": "デパ地下やスーパーでイブの食料買い出し",
-     "note": "12/24はスーパーが14:00ごろ閉店、12/25・26は祝日でほぼ休業。イブの夕食＋25〜26日分も買う。ホテルの冷蔵庫・キッチンの有無を確認 ※要確認",
-     "kind": "sight"
+     "time": "11:00頃",
+     "title": "イーストサイドギャラリー",
+     "kind": "sight",
+     "note": "現地名：East Side Gallery（Mühlenstraße）\n見どころ：約1.3kmにわたって残るベルリンの壁。1990年に世界各国のアーティストが描いた壁画が並ぶ（「兄弟のキス」が有名）。昨日の壁記念館が「当時の国境」なら、ここは「壁が自由の象徴になった姿」\n滞在：約60分。Ostbahnhof 側から Oberbaumbrücke 側へ歩く\n料金：無料。予約：不要（屋外は24時間見学可）\n次へ：歩き終えた Warschauer Straße 駅周辺で昼食（Oberbaumbrücke から Warschauer Straße 駅まで徒歩約10分）",
+     "maps": [
+      {
+       "label": "イーストサイドギャラリー",
+       "url": "https://maps.google.com/?q=East+Side+Gallery+M%C3%BChlenstra%C3%9Fe+Berlin"
+      }
+     ]
+    },
+    {
+     "time": "12:00頃",
+     "title": "昼食",
+     "kind": "meal",
+     "note": "ギャラリーの近くか、Warschauer Straße 駅周辺で。飲食店が多いエリア\n次へ：13:55ごろに出発。S3/S5/S7/S9 で Warschauer Straße（または Ostbahnhof）→ Hauptbahnhof（約15〜20分、乗り換えなし）",
+     "maps": [
+      {
+       "label": "Warschauer Straße 駅周辺",
+       "url": "https://maps.google.com/?q=S+Warschauer+Stra%C3%9Fe+Berlin"
+      }
+     ]
+    },
+    {
+     "time": "14:30頃",
+     "title": "ホテルで荷物を受け取る",
+     "kind": "stay",
+     "note": "Motel One Berlin-Hauptbahnhof のフロントで、朝に預けた荷物を回収\n次へ：徒歩で中央駅へ（約5分）",
+     "maps": [
+      {
+       "label": "Motel One Berlin-Hauptbahnhof",
+       "url": "https://maps.google.com/?q=Motel+One+Berlin-Hauptbahnhof"
+      }
+     ]
+    },
+    {
+     "time": "15:00頃",
+     "title": "中央駅のREWEで食料を買う",
+     "kind": "sight",
+     "note": "現地名：REWE Berlin Hauptbahnhof（駅構内）\n買うもの：イブの夕食と、25・26日分（祝日でほぼ休業）。ミュンヘン着は20:37で店は閉まっているので、今日のうちに買う。ホテルの冷蔵庫・キッチンの有無を確認 ※要確認\n営業：通常は月〜土6:00〜22:00。12/24 は短縮営業の年があるので、営業時間は現地で確認 ※要確認\n滞在：約40分。予約：不要\n次へ：16:10ごろまでにホームへ（駅構内）",
+     "maps": [
+      {
+       "label": "REWE ベルリン中央駅",
+       "url": "https://maps.google.com/?q=REWE+Berlin+Hauptbahnhof"
+      }
+     ]
     },
     {
      "time": "16:36",
      "title": "ベルリン中央駅発 → ミュンヘン中央駅（ICE 1103）",
-     "note": "4時間1分／20:37着。予約済。22号車・座席44、42。スーパーが14:00閉店なので買い出しは出発前に済ませる（チェックアウト後は荷物を預けて）",
+     "note": "4時間1分／20:37着。予約済。22号車・座席44、42。中央駅構内なので、買い出しのあとも余裕を持って乗れる（16:10ごろにはホームへ）",
      "kind": "move",
      "mode": "rail",
      "badge": {
