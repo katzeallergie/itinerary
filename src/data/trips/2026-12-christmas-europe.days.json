@@ -1280,58 +1280,213 @@
    "city": "hallstatt",
    "items": [
     {
-     "time": "〜08:30",
-     "title": "チェックアウト、荷物をホテルか駅のロッカーに預ける",
-     "kind": "stay"
-    },
-    {
-     "time": "09:00",
-     "title": "ミラベル庭園",
-     "note": "無料。要塞を背景にした定番の景色",
-     "kind": "sight"
-    },
-    {
-     "time": "09:45",
-     "title": "旧市街をぶらぶら散策",
-     "note": "ゲトライデガッセ、モーツァルトの生家（外観）、大聖堂、レジデンツ広場。街の雰囲気を楽しむ程度で",
-     "kind": "sight"
-    },
-    {
-     "time": "〜11:30",
-     "title": "クリスマスマーケットで軽食・ホットワイン",
-     "note": "11/19〜1/1の開催情報 ※要確認",
-     "kind": "meal"
-    },
-    {
-     "time": "11:30〜12:30",
-     "title": "余裕があれば要塞（ホーエンザルツブルク城）へ",
-     "note": "ケーブルカーで上がる。入場は有料・冬の営業時間は要確認。パスしてもOK",
-     "kind": "sight"
-    },
-    {
-     "time": "12:30〜13:30",
-     "title": "荷物を回収して駅へ",
-     "kind": "stay"
-    },
-    {
-     "time": "12:30〜13:30",
-     "title": "ザルツブルク中央駅発 → アットナング＝プッフハイム乗換 → ハルシュタット駅 → 船で村へ",
-     "note": "約2.5時間／15:00〜16:00着。冬は船・乗継ぎ本数が少ないので要確認 ※時刻は仮",
-     "kind": "move",
-     "mode": "rail",
+     "time": "07:45",
+     "title": "チェックアウト、ホテルに荷物を預ける",
+     "note": "出発は夕方なので、荷物は預けて身軽に歩く",
+     "kind": "stay",
      "placeId": "salzburg"
     },
     {
-     "time": "夕刻〜夜",
-     "title": "静寂のハルシュタット夜景を満喫",
-     "note": "日帰り客が引いた後の時間帯",
-     "kind": "sight"
+     "time": "08:05",
+     "title": "ミラベル庭園",
+     "note": "無料。要塞を背景にした定番の景色。朝は人が少ない",
+     "kind": "sight",
+     "placeId": "salzburg",
+     "maps": [
+      {
+       "label": "ミラベル庭園",
+       "url": "https://maps.google.com/?q=Mirabellgarten%20Salzburg"
+      }
+     ]
+    },
+    {
+     "time": "08:35",
+     "title": "ザルツァッハ川沿い・マカルト橋",
+     "note": "川沿いを歩いて旧市街へ",
+     "kind": "sight",
+     "placeId": "salzburg",
+     "maps": [
+      {
+       "label": "マカルト橋",
+       "url": "https://maps.google.com/?q=Makartsteg%20Salzburg"
+      }
+     ]
+    },
+    {
+     "time": "09:00",
+     "title": "ゲトライデガッセ、モーツァルト生家（外観）、大聖堂前のクリスマスマーケット",
+     "note": "マーケットは9時から ※開始時刻は要確認。街の雰囲気を楽しむ程度で",
+     "kind": "sight",
+     "placeId": "salzburg",
+     "maps": [
+      {
+       "label": "ゲトライデガッセ",
+       "url": "https://maps.google.com/?q=Getreidegasse%20Salzburg"
+      },
+      {
+       "label": "モーツァルト生家",
+       "url": "https://maps.google.com/?q=Mozarts%20Geburtshaus%20Salzburg"
+      }
+     ]
+    },
+    {
+     "time": "10:00",
+     "title": "メンヒスベルク展望台（天候が良ければ）",
+     "note": "エレベーター往復 €4.80/人。雨・霧のときは行かず、カフェで過ごす",
+     "kind": "sight",
+     "placeId": "salzburg",
+     "badge": {
+      "label": "天候次第",
+      "tone": "warn"
+     },
+     "maps": [
+      {
+       "label": "メンヒスベルク展望台",
+       "url": "https://maps.google.com/?q=M%C3%B6nchsberg%20Aufzug%20Salzburg"
+      }
+     ]
+    },
+    {
+     "time": "10:40",
+     "title": "ホテルへ戻る",
+     "kind": "move",
+     "mode": "other",
+     "placeId": "salzburg"
+    },
+    {
+     "time": "11:15",
+     "title": "荷物を回収、軽食を買い出し",
+     "note": "移動中に食べる軽食。ハルシュタットは店が少ないので、必要なものはここで",
+     "kind": "meal",
+     "placeId": "salzburg"
+    },
+    {
+     "time": "11:50",
+     "title": "ザルツブルク中央駅 F乗り場に到着",
+     "note": "バス乗り場は駅前のF。150番の乗り場を案内で確認",
+     "kind": "move",
+     "mode": "bus",
+     "placeId": "salzburg",
+     "maps": [
+      {
+       "label": "ザルツブルク中央駅",
+       "url": "https://maps.google.com/?q=Salzburg%20Hauptbahnhof"
+      }
+     ]
+    },
+    {
+     "time": "12:15",
+     "title": "150番バス → Bad Ischl Bahnhof 13:45着",
+     "note": "Guest Mobility Ticket で無料。12:15発が第一候補。公表ダイヤ、当日確認 ※要確認",
+     "kind": "move",
+     "mode": "bus",
+     "badge": {
+      "label": "バス・要確認",
+      "tone": "warn"
+     },
+     "placeId": "salzburg"
+    },
+    {
+     "kind": "move",
+     "mode": "rail",
+     "placeId": "hallstatt",
+     "stops": [
+      {
+       "time": "14:04",
+       "title": "Bad Ischl Bahnhof発（REX70）",
+       "badge": {
+        "label": "時刻表",
+        "tone": "info"
+       },
+       "gap": "約21分",
+       "note": "公表ダイヤ。ÖBB のチケットは別途購入、未購入",
+       "placeId": "hallstatt",
+       "maps": [
+        {
+         "label": "Bad Ischl Bahnhof",
+         "url": "https://maps.google.com/?q=Bad%20Ischl%20Bahnhof"
+        }
+       ]
+      },
+      {
+       "time": "14:25",
+       "title": "Hallstatt Bahnhof着",
+       "note": "駅は湖の対岸。船で村へ渡る",
+       "placeId": "hallstatt",
+       "maps": [
+        {
+         "label": "Hallstatt Bahnhof",
+         "url": "https://maps.google.com/?q=Bahnhof%20Hallstatt"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "time": "14:05",
+     "title": "ÖBB のチケット（Bad Ischl → Hallstatt）",
+     "note": "未購入。ÖBB アプリか駅の券売機で、乗る前に買う",
+     "kind": "ticket",
+     "badge": {
+      "label": "未購入",
+      "tone": "warn"
+     },
+     "placeId": "hallstatt",
+     "maps": [
+      {
+       "label": "ÖBB チケット",
+       "url": "https://www.oebb.at/en/"
+      }
+     ]
+    },
+    {
+     "time": "14:30",
+     "title": "フェリー → Hallstatt Markt 14:37着",
+     "note": "€4/人、現金のみ。乗り遅れたら15:25発 ※時刻は要確認",
+     "kind": "move",
+     "mode": "other",
+     "badge": {
+      "label": "現金のみ",
+      "tone": "warn"
+     },
+     "placeId": "hallstatt",
+     "maps": [
+      {
+       "label": "Hallstatt Markt",
+       "url": "https://maps.google.com/?q=Hallstatt%20Markt%20Schiffstation"
+      }
+     ]
+    },
+    {
+     "time": "15:00",
+     "title": "15:00以降 チェックイン、湖畔散策・展望ポイント",
+     "kind": "sight",
+     "placeId": "hallstatt"
+    },
+    {
+     "time": "夕方以降",
+     "title": "夜景・夕食",
+     "kind": "meal",
+     "placeId": "hallstatt"
     },
     {
      "time": "—",
      "title": "ハルシュタット泊",
      "note": "湖畔エリア",
-     "kind": "stay"
+     "kind": "stay",
+     "placeId": "hallstatt"
+    },
+    {
+     "time": "予備",
+     "title": "予備: 13:15バス → 14:45 Bad Ischl → 15:10鉄道 → 15:49 Hallstatt駅 → 16:00フェリー",
+     "note": "12:15発に乗れなかったときの候補。公表ダイヤ、当日確認 ※要確認",
+     "kind": "move",
+     "mode": "bus",
+     "badge": {
+      "label": "バス・要確認",
+      "tone": "warn"
+     },
+     "placeId": "salzburg"
     }
    ]
   },
